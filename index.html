@@ -1,0 +1,1958 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#170a2e">
+  <title>7 Bulan Bersama Arissa Zulaikha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #fffafd;
+      --muted: #d8c9ea;
+      --purple: #a855f7;
+      --purple-bright: #c77dff;
+      --purple-deep: #3b0a68;
+      --night: #10051f;
+      --glass: rgba(255, 255, 255, 0.07);
+      --glass-line: rgba(232, 197, 255, 0.15);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+      background:
+        radial-gradient(circle at 15% 8%, rgba(159, 80, 217, .24), transparent 25rem),
+        radial-gradient(circle at 85% 35%, rgba(93, 46, 170, .16), transparent 28rem),
+        linear-gradient(145deg, #10051f 0%, #1a092b 48%, #0b0614 100%);
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      opacity: .14;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%28n%29)' opacity='.32'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    .progress {
+      position: fixed; z-index: 100; top: 0; left: 0;
+      width: 0; height: 3px;
+      background: linear-gradient(90deg, #d9a7ff, #fff, #ad5cff);
+      box-shadow: 0 0 16px #c67cff;
+    }
+    .stars { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+    .star {
+      position: absolute; width: 3px; height: 3px; border-radius: 50%;
+      background: #fff; opacity: .45;
+      animation: twinkle var(--speed) ease-in-out infinite alternate;
+    }
+    @keyframes twinkle { to { opacity: .05; transform: scale(.5); } }
+
+    .nav {
+      position: fixed; z-index: 50; top: 18px; left: 50%;
+      transform: translateX(-50%);
+      display: flex; gap: 4px; align-items: center;
+      width: min(720px, calc(100% - 24px)); justify-content: center;
+      padding: 7px;
+      border: 1px solid var(--glass-line);
+      border-radius: 999px;
+      background: rgba(17, 7, 29, .72);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 12px 40px rgba(0,0,0,.22);
+    }
+    .nav a {
+      color: var(--muted); text-decoration: none;
+      font-size: 12px; font-weight: 600;
+      padding: 9px 12px; border-radius: 999px;
+      transition: .25s;
+    }
+    .nav a:hover, .nav a.active {
+      color: white;
+      background: rgba(174, 91, 255, .18);
+    }
+
+    .section { position: relative; min-height: 100vh; padding: 110px 24px 70px; }
+    .container { width: min(1120px, 100%); margin: auto; }
+    .eyebrow {
+      color: #dcb8f7; font-size: 12px; font-weight: 600;
+      letter-spacing: .22em; text-transform: uppercase;
+    }
+    h1, h2, h3 { font-family: "Cormorant Garamond", serif; margin: 0; }
+    h2 { font-size: clamp(46px, 7vw, 82px); line-height: .96; }
+    .subtext { color: var(--muted); line-height: 1.8; }
+
+    .hero {
+      display: grid; grid-template-columns: 1.08fr .92fr;
+      align-items: center; min-height: 100vh;
+    }
+    .hero-copy { position: relative; z-index: 2; }
+    .hero h1 {
+      font-size: clamp(68px, 10vw, 128px);
+      line-height: .78;
+      letter-spacing: -.055em;
+      margin: 24px 0 28px;
+    }
+    .hero h1 span {
+      display: block;
+      color: transparent;
+      -webkit-text-stroke: 1px #ddaaff;
+      text-shadow: 0 0 34px rgba(186, 95, 255, .24);
+    }
+    .hero-note {
+      max-width: 520px;
+      font-size: clamp(16px, 2vw, 19px);
+    }
+    .hero-actions { display: flex; gap: 12px; margin-top: 34px; flex-wrap: wrap; }
+    .button {
+      border: 0; cursor: pointer;
+      text-decoration: none; color: white;
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 14px 20px; border-radius: 999px;
+      font-weight: 600; font-size: 14px;
+      background: linear-gradient(135deg, #ad50ef, #6924a5);
+      box-shadow: 0 12px 35px rgba(138, 60, 209, .28), inset 0 1px rgba(255,255,255,.24);
+      transition: .25s;
+    }
+    .button:hover { transform: translateY(-3px); box-shadow: 0 18px 42px rgba(138,60,209,.42); }
+    .button.secondary {
+      background: rgba(255,255,255,.06);
+      border: 1px solid var(--glass-line);
+      box-shadow: none;
+    }
+
+    .orb-stage {
+      position: relative; height: 590px;
+      display: grid; place-items: center;
+      perspective: 1000px;
+      --pointer-x: 50%;
+      --pointer-y: 50%;
+    }
+    .orb-stage::after {
+      content: ""; position: absolute; inset: 8%;
+      pointer-events: none; border-radius: 50%;
+      background: radial-gradient(circle at var(--pointer-x) var(--pointer-y), rgba(233,194,255,.13), transparent 34%);
+      transition: background-position .15s;
+    }
+    .orb {
+      position: relative;
+      width: min(410px, 78vw); aspect-ratio: 1;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 35% 28%, rgba(255,255,255,.7) 0 2%, transparent 3%),
+        radial-gradient(circle at 38% 32%, #dba2ff 0, #9c4ed2 24%, #55217e 52%, #1b092c 78%);
+      box-shadow:
+        inset -45px -35px 70px rgba(20, 2, 38, .65),
+        inset 25px 20px 55px rgba(255,255,255,.13),
+        0 38px 90px rgba(116, 51, 173, .48);
+      animation: float 5s ease-in-out infinite;
+      transform-style: preserve-3d;
+    }
+    .orb::before {
+      content: ""; position: absolute; inset: 18px;
+      border: 1px solid rgba(255,255,255,.14); border-radius: 50%;
+      transform: rotateX(62deg) rotateZ(-18deg);
+      box-shadow: 0 0 20px rgba(255,255,255,.12);
+    }
+    .orb-heart {
+      position: absolute; inset: 0; display: grid; place-items: center;
+      font-size: 82px; filter: drop-shadow(0 15px 22px rgba(43, 7, 69, .5));
+      transform: translateZ(55px);
+    }
+    .orb-spark {
+      position: absolute; z-index: 4;
+      left: 50%; top: 50%;
+      margin: -14px 0 0 -14px;
+      width: 28px; height: 28px; border-radius: 50%;
+      display: grid; place-items: center;
+      color: #fff; font-size: 12px;
+      background: linear-gradient(145deg, #dda4ff, #7136a2);
+      box-shadow: 0 10px 24px rgba(176, 99, 231, .45);
+      animation: orbit 7s linear infinite;
+      transform-origin: 205px 205px;
+    }
+    .orb-spark:nth-of-type(3) { animation-delay: -2.2s; }
+    .orb-spark:nth-of-type(4) { animation-delay: -4.4s; }
+    @keyframes orbit {
+      from { transform: rotate(0deg) translateX(220px) rotate(0deg) translateZ(30px); }
+      to { transform: rotate(360deg) translateX(220px) rotate(-360deg) translateZ(30px); }
+    }
+    .ring {
+      position: absolute; width: 105%; height: 52%;
+      border: 1px solid rgba(225, 183, 255, .22);
+      border-radius: 50%; transform: rotate(-18deg);
+      box-shadow: 0 0 30px rgba(189, 110, 255, .07);
+    }
+    .ring.one { transform: rotate(-18deg) translateZ(40px); }
+    .ring.two { transform: rotate(58deg) translateZ(-10px); }
+    @keyframes float {
+      0%,100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-18px) rotate(2deg); }
+    }
+
+    .countdown {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 10px; max-width: 520px; margin-top: 40px;
+    }
+    .time-card {
+      text-align: center; padding: 16px 8px 12px;
+      border: 1px solid var(--glass-line); border-radius: 18px;
+      background: var(--glass); backdrop-filter: blur(12px);
+    }
+    .time-card strong { display: block; font-family: "Cormorant Garamond", serif; font-size: 34px; line-height: 1; }
+    .time-card span { color: var(--muted); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+    .relationship-dates {
+      display:flex; align-items:center; gap:16px; margin-top:28px; color:#e7d4f4;
+    }
+    .relationship-dates div { display:grid; gap:4px; }
+    .relationship-dates span { color:#bda9ce; font-size:10px; letter-spacing:.12em; text-transform:uppercase; }
+    .relationship-dates strong { font:600 19px "Cormorant Garamond",serif; }
+    .relationship-dates .date-arrow { color:#d19af4; font-size:20px; }
+    .countdown-caption { margin:28px 0 0; color:#e7d4f4; font-size:14px; }
+
+    .intro {
+      display: grid; grid-template-columns: .85fr 1.15fr;
+      align-items: center; gap: 70px;
+    }
+    .polaroid-wrap { perspective: 900px; }
+    .polaroid {
+      position: relative; max-width: 430px; height: 520px;
+      margin: auto; padding: 16px 16px 78px;
+      background: #f8effe; border-radius: 4px;
+      transform: rotate(-4deg);
+      box-shadow: 0 35px 70px rgba(0,0,0,.34);
+      transition: transform .5s;
+    }
+    .polaroid:hover { transform: rotate(0deg) rotateY(-5deg) translateY(-8px); }
+    .placeholder {
+      position: relative; width: 100%; height: 100%;
+      overflow: hidden; border-radius: 2px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.12), transparent),
+        linear-gradient(145deg, #b57acf, #5e327f 55%, #301249);
+    }
+    .placeholder::before {
+      content: ""; position: absolute; width: 60%; aspect-ratio: 1;
+      left: 50%; top: 42%; transform: translate(-50%, -50%);
+      border: 1px solid rgba(255,255,255,.22); border-radius: 50%;
+      box-shadow: 0 0 0 28px rgba(255,255,255,.025), 0 0 0 58px rgba(255,255,255,.018);
+    }
+    .placeholder::after {
+      content: "FOTO KITA";
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      color: rgba(255,255,255,.8); font-size: 12px; letter-spacing: .24em;
+    }
+    .polaroid-caption {
+      position: absolute; left: 0; right: 0; bottom: 18px;
+      color: #4a3158; text-align: center;
+      font-family: "Cormorant Garamond", serif; font-size: 29px;
+    }
+    .story-card {
+      padding: 52px;
+      border: 1px solid var(--glass-line); border-radius: 30px;
+      background: linear-gradient(145deg, rgba(255,255,255,.085), rgba(255,255,255,.025));
+      box-shadow: 0 30px 80px rgba(0,0,0,.16);
+      backdrop-filter: blur(14px);
+    }
+    .story-card h2 { margin: 14px 0 24px; }
+    .story-card p { color: var(--muted); line-height: 1.9; }
+
+    .gallery-head {
+      display: flex; align-items: end; justify-content: space-between;
+      gap: 20px; margin-bottom: 34px;
+    }
+    .gallery-grid {
+      display: grid; grid-template-columns: repeat(12, 1fr);
+      grid-auto-rows: 180px; gap: 14px;
+    }
+    .memory {
+      position: relative; overflow: hidden;
+      border: 1px solid var(--glass-line); border-radius: 22px;
+      background: linear-gradient(145deg, #b06bd1, #40205d 70%, #241132);
+      transform-style: preserve-3d;
+      transition: .45s cubic-bezier(.2,.8,.2,1);
+      padding: 0; color: inherit; text-align: left; font: inherit; cursor: pointer;
+    }
+    .memory:nth-child(1) { grid-column: span 5; grid-row: span 2; }
+    .memory:nth-child(2) { grid-column: span 3; }
+    .memory:nth-child(3) { grid-column: span 4; }
+    .memory:nth-child(4) { grid-column: span 4; }
+    .memory:nth-child(5) { grid-column: span 3; }
+    .memory:hover { transform: translateY(-8px) scale(1.012); z-index: 2; box-shadow: 0 28px 55px rgba(0,0,0,.28); }
+    .memory .placeholder::before { width: 42%; }
+    .memory-label {
+      position: absolute; z-index: 3; left: 16px; bottom: 14px;
+      padding: 7px 10px; border-radius: 999px;
+      color: white; font-size: 11px;
+      background: rgba(26, 8, 40, .58); backdrop-filter: blur(8px);
+    }
+    .carousel-stage {
+      --carousel-depth:235px; --carousel-depth-negative:-235px;
+      position:relative; width:min(760px,100%); height:420px; margin:0 auto;
+      display:grid; place-items:center; perspective:1100px;
+      touch-action:pan-y; user-select:none; cursor:grab;
+    }
+    .carousel-stage:active { cursor:grabbing; }
+    .carousel-ring {
+      position:absolute; inset:0; transform-style:preserve-3d;
+      transform:translateZ(var(--carousel-depth-negative)) rotateY(var(--carousel-rotation,0deg));
+      transition:transform .65s cubic-bezier(.2,.8,.2,1);
+    }
+    .carousel-ring.dragging { transition:none; }
+    .carousel-ring.auto-spin { animation:carouselSpin 24s linear infinite; }
+    @keyframes carouselSpin {
+      to { transform:translateZ(var(--carousel-depth-negative)) rotateY(-360deg); }
+    }
+    .carousel-card {
+      position:absolute; left:50%; top:50%;
+      width:176px; height:238px; margin:-119px 0 0 -88px;
+      padding:18px; display:flex; flex-direction:column; justify-content:space-between;
+      border:1px solid rgba(243,214,255,.35); border-radius:22px;
+      color:white; text-align:left; font:inherit; cursor:pointer;
+      background:
+        radial-gradient(circle at 50% 42%,rgba(255,255,255,.26),transparent 30%),
+        linear-gradient(145deg,#b77ad7,#67368c 60%,#29123e);
+      box-shadow:inset 0 1px rgba(255,255,255,.3),0 22px 50px rgba(0,0,0,.4);
+      backface-visibility:hidden; transform-style:preserve-3d;
+      transform:rotateY(var(--card-angle)) translateZ(var(--carousel-depth));
+      transition:filter .25s,box-shadow .25s;
+    }
+    .carousel-card:nth-child(2) { background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.24),transparent 30%),linear-gradient(145deg,#986fc0,#51306f 65%,#211030); }
+    .carousel-card:nth-child(3) { background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.24),transparent 30%),linear-gradient(145deg,#ba81c8,#703e87 65%,#30153c); }
+    .carousel-card:nth-child(4) { background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.24),transparent 30%),linear-gradient(145deg,#8c68bb,#453067 65%,#1d1030); }
+    .carousel-card:nth-child(5) { background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.24),transparent 30%),linear-gradient(145deg,#c17bd0,#733d83 65%,#32153b); }
+    .carousel-card:hover { filter:brightness(1.16); box-shadow:0 28px 60px rgba(190,119,231,.36); }
+    .carousel-card::before {
+      content:"♡"; position:absolute; inset:0; display:grid; place-items:center;
+      color:rgba(255,255,255,.48); font:80px "Cormorant Garamond",serif;
+      transform:translateZ(26px); text-shadow:0 12px 25px rgba(36,8,50,.35);
+    }
+    .carousel-number, .carousel-title { position:relative; z-index:1; transform:translateZ(38px); text-shadow:0 2px 10px rgba(22,5,32,.5); }
+    .carousel-number { font:600 12px "DM Sans",sans-serif; letter-spacing:.16em; color:#f0d7ff; }
+    .carousel-title { font:600 27px/1 "Cormorant Garamond",serif; }
+    .carousel-controls { display:flex; justify-content:center; align-items:center; gap:16px; margin-top:-6px; }
+    .carousel-control {
+      width:44px; height:44px; border:1px solid var(--glass-line); border-radius:50%;
+      color:white; background:rgba(255,255,255,.07); cursor:pointer; font-size:20px;
+      transition:transform .2s,background .2s;
+    }
+    .carousel-arrow { position:absolute; z-index:5; top:50%; transform:translateY(-50%); }
+    .carousel-arrow.prev { left:12px; }
+    .carousel-arrow.next { right:12px; }
+    .carousel-control:hover { transform:translateY(calc(-50% - 2px)); background:rgba(181,104,224,.24); }
+    .carousel-count { min-width:155px; color:#e4d1f0; text-align:center; font-size:13px; }
+    .carousel-spin { padding:11px 16px; border:1px solid var(--glass-line); border-radius:999px; color:#f2e5fc; background:rgba(255,255,255,.06); cursor:pointer; }
+    .carousel-hint { color:#bda9ce; text-align:center; font-size:12px; }
+
+    .lightbox {
+      position: fixed; inset: 0; z-index: 300;
+      display: grid; place-items: center; padding: 24px;
+      background: rgba(8, 3, 14, .88); backdrop-filter: blur(16px);
+      opacity: 0; visibility: hidden; transition: .35s;
+      perspective: 1200px;
+    }
+    .lightbox.open { opacity: 1; visibility: visible; }
+    .lightbox-content {
+      position: relative; width: min(660px, 100%); height: min(72vh, 650px);
+      padding: 14px; border: 1px solid rgba(236, 201, 255, .28);
+      border-radius: 26px; background: linear-gradient(145deg, #48215e, #160921);
+      box-shadow: 0 40px 120px rgba(0,0,0,.58), 0 0 60px rgba(170,93,222,.18);
+      transform: rotateY(-12deg) rotateX(5deg) scale(.92);
+      transition: transform .5s cubic-bezier(.2,.8,.2,1);
+    }
+    .lightbox.open .lightbox-content { transform: rotateY(0) rotateX(0) scale(1); }
+    .lightbox-photo {
+      height: calc(100% - 55px); border-radius: 16px;
+      background: radial-gradient(circle at 50% 40%, rgba(240,198,255,.32), transparent 25%),
+        linear-gradient(145deg, #b57acf, #5e327f 55%, #301249);
+      display: grid; place-items: center;
+      font: 600 clamp(32px, 7vw, 58px) "Cormorant Garamond", serif;
+      color: rgba(255,255,255,.85); text-shadow: 0 4px 24px rgba(0,0,0,.3);
+    }
+    .lightbox-caption { padding: 14px 8px 0; color: #ead7f7; text-align: center; }
+    .lightbox-close, .lightbox-arrow {
+      position: absolute; z-index: 2; border: 1px solid rgba(255,255,255,.2);
+      color: white; background: rgba(25,8,39,.8); cursor: pointer;
+      backdrop-filter: blur(10px);
+    }
+    .lightbox-close { top: -14px; right: -14px; width: 42px; height: 42px; border-radius: 50%; font-size: 20px; }
+    .lightbox-arrow { top: 46%; width: 44px; height: 44px; border-radius: 50%; font-size: 22px; }
+    .lightbox-arrow.prev { left: -22px; }
+    .lightbox-arrow.next { right: -22px; }
+    .motion-button {
+      position: fixed; z-index: 60; right: 76px; bottom: 18px;
+      min-height: 48px; padding: 0 14px; border-radius: 999px;
+      border: 1px solid var(--glass-line); color: white;
+      background: rgba(40, 16, 58, .78); backdrop-filter: blur(12px);
+      cursor: pointer; box-shadow: 0 12px 30px rgba(0,0,0,.25);
+      font: 500 12px "DM Sans", sans-serif;
+    }
+    .motion-paused *, .motion-paused *::before, .motion-paused *::after {
+      animation-play-state: paused !important;
+      scroll-behavior: auto !important;
+    }
+
+    .timeline { max-width: 820px; margin: 0 auto; }
+    .timeline h2 { text-align: center; margin: 12px 0 64px; }
+    .milestone {
+      position: relative; display: grid; grid-template-columns: 130px 1fr;
+      gap: 32px; padding-bottom: 42px;
+    }
+    .milestone::before {
+      content: ""; position: absolute; left: 116px; top: 25px; bottom: -5px;
+      width: 1px; background: linear-gradient(var(--purple-bright), transparent);
+    }
+    .milestone:last-child::before { display: none; }
+    .month {
+      text-align: right; color: #ddbaef;
+      font-family: "Cormorant Garamond", serif; font-size: 24px;
+    }
+    .month::after {
+      content: ""; position: absolute; left: 109px; top: 8px;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: #c571ff; border: 4px solid #321347;
+      box-shadow: 0 0 20px #b75de8;
+    }
+    .milestone-card {
+      padding: 26px 30px; border: 1px solid var(--glass-line);
+      border-radius: 20px; background: var(--glass);
+    }
+    .milestone-card h3 { font-size: 28px; margin-bottom: 8px; }
+    .milestone-card p { margin: 0; color: var(--muted); line-height: 1.7; }
+
+    .letter-section { min-height: 92vh; display: grid; place-items: center; }
+    .letter {
+      position: relative; max-width: 760px;
+      padding: clamp(36px, 7vw, 72px);
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 34px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.1), rgba(255,255,255,.035)),
+        #1b0a2b;
+      box-shadow: 0 40px 100px rgba(0,0,0,.32);
+      transform: perspective(1200px) rotateX(2deg);
+    }
+    .letter::before {
+      content: "7"; position: absolute; right: 40px; top: 18px;
+      color: rgba(220, 174, 255, .08);
+      font-family: "Cormorant Garamond", serif; font-size: 180px;
+    }
+    .letter h2 { position: relative; margin: 12px 0 24px; }
+    .letter p { position: relative; color: #dfd2e9; line-height: 2; }
+    .signature {
+      margin-top: 28px; color: #ddb2f5;
+      font-family: "Cormorant Garamond", serif; font-size: 34px;
+    }
+
+    .music-button {
+      position: fixed; z-index: 60; right: 18px; bottom: 18px;
+      width: 48px; height: 48px; border-radius: 50%;
+      border: 1px solid var(--glass-line); color: white;
+      background: rgba(40, 16, 58, .78); backdrop-filter: blur(12px);
+      cursor: pointer; box-shadow: 0 12px 30px rgba(0,0,0,.25);
+    }
+    .music-button.playing { animation: pulse 1.8s infinite; }
+    @keyframes pulse { 50% { box-shadow: 0 0 0 12px rgba(180, 100, 240, 0), 0 12px 30px rgba(0,0,0,.25); } }
+    .music-dock {
+      position:fixed; z-index:60; left:18px; bottom:18px;
+      display:flex; align-items:center; gap:18px;
+      padding:10px 16px; border:1px solid var(--glass-line); border-radius:18px;
+      background:rgba(30,11,45,.84); backdrop-filter:blur(14px);
+      box-shadow:0 12px 32px rgba(0,0,0,.22);
+    }
+    .music-meta { display:grid; gap:2px; }
+    .music-meta strong { color:#f6e9ff; font:600 14px "Cormorant Garamond",serif; }
+    .music-meta span { color:#c8b3d8; font-size:10px; letter-spacing:.08em; }
+    .volume-control { display:grid; gap:3px; color:#d5c1e3; font-size:10px; }
+    .volume-control input { width:92px; accent-color:#c77dff; cursor:pointer; }
+    .music-status { position:absolute; left:15px; bottom:calc(100% + 6px); color:#e7d2f3; font-size:11px; white-space:nowrap; }
+
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s, transform .8s; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .floating-3d {
+      position: fixed; z-index: 20;
+      width: var(--size); height: var(--size);
+      left: var(--left); top: 110%;
+      display: grid; place-items: center;
+      color: rgba(235, 198, 255, var(--alpha));
+      font-size: calc(var(--size) * .72);
+      filter: drop-shadow(0 12px 18px rgba(121, 58, 170, .38));
+      text-shadow: 0 0 20px rgba(209, 146, 255, .55);
+      pointer-events: none;
+      animation: floatUp var(--duration) linear infinite;
+      animation-delay: var(--delay);
+      transform-style: preserve-3d;
+    }
+    @keyframes floatUp {
+      0% { transform: translate3d(0, 0, 0) rotateX(20deg) rotateZ(-12deg); opacity: 0; }
+      12% { opacity: 1; }
+      50% { transform: translate3d(var(--drift), -55vh, 120px) rotateX(180deg) rotateZ(38deg); }
+      88% { opacity: 1; }
+      100% { transform: translate3d(calc(var(--drift) * -.5), -125vh, -60px) rotateX(360deg) rotateZ(-24deg); opacity: 0; }
+    }
+
+    .intro-screen {
+      position: fixed; z-index: 999; inset: 0;
+      display: grid; place-items: center;
+      padding:24px 12px; overflow-y:auto;
+      background: radial-gradient(circle at 50% 40%, #542278, #170725 68%, #09040f);
+      transition: opacity .8s, visibility .8s;
+    }
+    .intro-screen.opened { opacity: 0; visibility: hidden; }
+    .intro-box { width:min(560px,100%); text-align: center; padding: 24px; }
+    .intro-heart {
+      width: 160px; height: 160px; margin: 0 auto 24px;
+      display: grid; place-items: center;
+      font-size: 56px;
+      border: 1px solid rgba(255,255,255,.18); border-radius: 50%;
+      background: radial-gradient(circle at 35% 28%, #deb2ff, #8e40bd 48%, #35104f);
+      box-shadow: 0 25px 70px rgba(184,91,239,.38), inset 0 12px 30px rgba(255,255,255,.12);
+      animation: float 3s ease-in-out infinite;
+    }
+    .intro-box h2 { font-size: clamp(42px, 8vw, 72px); line-height: 1; }
+    .intro-box p { color: var(--muted); margin: 16px 0 24px; }
+    .intro-lock-note { color:#e7d4f4; font-size:14px; line-height:1.6; }
+    .intro-countdown {
+      display:grid; grid-template-columns:repeat(4,1fr); gap:8px;
+      max-width:410px; margin:24px auto 8px;
+    }
+    .intro-time-card {
+      padding:13px 6px 10px; border:1px solid rgba(232,197,255,.2);
+      border-radius:15px; background:rgba(255,255,255,.07);
+      box-shadow:inset 0 1px rgba(255,255,255,.08);
+    }
+    .intro-time-card strong { display:block; color:#fff; font:600 30px "Cormorant Garamond",serif; }
+    .intro-time-card span { color:#d5c1e3; font-size:9px; letter-spacing:.12em; text-transform:uppercase; }
+    .intro-box .button:disabled {
+      opacity:.55; filter:saturate(.6); cursor:not-allowed;
+      transform:none; box-shadow:none;
+    }
+
+    .love-meter {
+      margin-top: 28px; padding: 22px;
+      border: 1px solid var(--glass-line); border-radius: 20px;
+      background: rgba(255,255,255,.035);
+    }
+    .love-meter-head { display:flex; justify-content:space-between; font-size:13px; color:var(--muted); }
+    .meter-track { height:12px; margin-top:12px; border-radius:999px; background:rgba(255,255,255,.08); overflow:hidden; }
+    .meter-fill { height:100%; width:0; border-radius:999px; background:linear-gradient(90deg,#7e32ad,#dda1ff,#fff); box-shadow:0 0 22px #ba6ae5; transition:width 2s cubic-bezier(.2,.8,.2,1); }
+    .love-meter.done .meter-fill { width:100%; }
+
+    .reasons { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:28px; }
+    .reason-card {
+      min-height:175px; padding:24px;
+      border:1px solid var(--glass-line); border-radius:22px;
+      background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.025));
+      transition:.35s;
+    }
+    .reason-card:hover { transform:translateY(-8px) rotate(-1deg); background:rgba(174,91,255,.12); }
+    .reason-card .number { color:#dbaaf4; font-family:"Cormorant Garamond",serif; font-size:30px; }
+    .reason-card h3 { margin:8px 0; font-size:24px; }
+    .reason-card p { margin:0; color:var(--muted); line-height:1.7; font-size:14px; }
+
+    .gift-area {
+      display:grid; grid-template-columns:1fr 1fr; align-items:center;
+      gap:55px; max-width:900px; margin:0 auto;
+    }
+    .gift-copy h2 { margin:12px 0 20px; }
+    .gift-copy p, .gift-note p { color:var(--muted); line-height:1.8; }
+    .gift-scene { height:340px; display:grid; place-items:center; perspective:900px; }
+    .gift-button {
+      border:0; padding:0; background:transparent; color:inherit;
+      cursor:pointer; perspective:900px; -webkit-tap-highlight-color:transparent;
+    }
+    .gift-box {
+      position:relative; width:180px; height:170px;
+      transform-style:preserve-3d; transform:rotateX(-14deg) rotateY(-28deg);
+      animation:giftFloat 4s ease-in-out infinite;
+      transition:filter .4s;
+      filter:drop-shadow(0 26px 26px rgba(0,0,0,.32));
+    }
+    @keyframes giftFloat {
+      0%,100% { translate:0 0; }
+      50% { translate:0 -12px; }
+    }
+    .gift-body, .gift-lid { position:absolute; left:50%; transform-style:preserve-3d; }
+    .gift-body { width:160px; height:112px; top:48px; margin-left:-80px; }
+    .gift-face {
+      position:absolute; display:grid; place-items:center;
+      background:linear-gradient(145deg,#b96bd9,#71359b 70%,#532174);
+      border:1px solid rgba(255,255,255,.2);
+      backface-visibility:hidden;
+    }
+    .gift-face.front, .gift-face.back { width:160px; height:112px; }
+    .gift-face.front { transform:translateZ(56px); }
+    .gift-face.back { transform:rotateY(180deg) translateZ(56px); }
+    .gift-face.left, .gift-face.right { width:112px; height:112px; left:24px; }
+    .gift-face.left { transform:rotateY(-90deg) translateZ(80px); }
+    .gift-face.right { transform:rotateY(90deg) translateZ(80px); }
+    .gift-face.top, .gift-face.bottom { width:160px; height:112px; }
+    .gift-face.top { transform:rotateX(90deg) translateZ(56px); }
+    .gift-face.bottom { transform:rotateX(-90deg) translateZ(56px); }
+    .gift-ribbon {
+      position:absolute; z-index:2; width:22px; height:100%;
+      left:calc(50% - 11px);
+      background:linear-gradient(90deg,#f6d5ff,#c181eb 50%,#f6d5ff);
+      box-shadow:0 0 16px rgba(244,202,255,.45);
+    }
+    .gift-lid {
+      z-index:3; width:190px; height:42px; top:28px; margin-left:-95px;
+      transform-origin:50% 100%;
+      transition:transform .75s cubic-bezier(.2,.8,.2,1);
+    }
+    .gift-lid .gift-face.front, .gift-lid .gift-face.back { width:190px; height:42px; }
+    .gift-lid .gift-face.front { transform:translateZ(80px); }
+    .gift-lid .gift-face.back { transform:rotateY(180deg) translateZ(80px); }
+    .gift-lid .gift-face.left, .gift-lid .gift-face.right { width:160px; height:42px; left:15px; }
+    .gift-lid .gift-face.left { transform:rotateY(-90deg) translateZ(95px); }
+    .gift-lid .gift-face.right { transform:rotateY(90deg) translateZ(95px); }
+    .gift-lid .gift-face.top, .gift-lid .gift-face.bottom { width:190px; height:160px; }
+    .gift-lid .gift-face.top { transform:rotateX(90deg) translateZ(21px); }
+    .gift-lid .gift-face.bottom { transform:rotateX(-90deg) translateZ(21px); }
+    .gift-lid .gift-ribbon { height:42px; }
+    .gift-bow {
+      position:absolute; z-index:4; left:50%; top:-25px;
+      width:58px; height:34px; transform:translateX(-50%);
+      border:9px solid #f4d0ff; border-radius:50% 50% 8px 50%;
+      filter:drop-shadow(0 3px 4px rgba(0,0,0,.2));
+    }
+    .gift-heart {
+      position:absolute; z-index:1; top:40px; left:50%;
+      color:#ffeaff; font-size:56px; opacity:0;
+      transform:translate(-50%,35px) scale(.5);
+      transition:opacity .5s .25s,transform .7s cubic-bezier(.2,.8,.2,1) .18s;
+      filter:drop-shadow(0 0 22px #efb6ff);
+    }
+    .gift-button.open .gift-lid { transform:translateY(-65px) rotateX(-115deg) rotateY(12deg); }
+    .gift-button.open .gift-heart { opacity:1; transform:translate(-50%,-55px) scale(1.15); }
+    .gift-button:hover .gift-box { filter:drop-shadow(0 30px 35px rgba(180,100,230,.38)); }
+    .gift-note {
+      min-height:220px; padding:28px;
+      border:1px solid var(--glass-line); border-radius:26px;
+      background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025));
+      box-shadow:0 25px 70px rgba(0,0,0,.18);
+    }
+    .gift-note h3 { font-size:32px; }
+    .gift-note p { min-height:76px; }
+    .gift-note .button { margin-top:8px; }
+
+    .quote-section { min-height:58vh; display:grid; place-items:center; text-align:center; }
+    .quote-box { max-width:850px; padding:30px; }
+    .quote-mark { color:#d49bf7; font-family:"Cormorant Garamond",serif; font-size:90px; height:58px; opacity:.8; }
+    .quote-text {
+      min-height:145px; display:grid; place-items:center;
+      font-family:"Cormorant Garamond",serif;
+      font-size:clamp(38px,6vw,64px); line-height:1.05;
+    }
+    .quote-dots { display:flex; justify-content:center; gap:8px; }
+    .quote-dot { width:7px; height:7px; border:0; border-radius:50%; background:rgba(255,255,255,.25); cursor:pointer; }
+    .quote-dot.active { width:24px; border-radius:99px; background:#ca82f5; }
+
+    .wish-panel {
+      padding:clamp(24px,5vw,46px);
+      border:1px solid var(--glass-line); border-radius:30px;
+      background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.02));
+      box-shadow:0 30px 80px rgba(0,0,0,.18);
+    }
+    .wish-form { display:grid; gap:12px; max-width:760px; margin:26px auto 0; }
+    .wish-form label { color:#ead3f8; font-size:14px; font-weight:600; }
+    .wish-form textarea {
+      width:100%; min-height:110px; resize:vertical;
+      padding:16px 18px; border:1px solid rgba(226,188,255,.2);
+      border-radius:18px; outline:none; color:var(--ink);
+      font:inherit; line-height:1.6;
+      background:rgba(16,5,31,.65); transition:border-color .2s,box-shadow .2s;
+    }
+    .wish-form textarea:focus { border-color:#c77dff; box-shadow:0 0 0 3px rgba(199,125,255,.14); }
+    .wish-form textarea::placeholder { color:#ab98bb; }
+    .wish-form-bottom { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+    .wish-form-bottom small, .wish-storage-note { color:#bda9ce; font-size:12px; }
+    .wish-status { min-height:22px; color:#e4c4fa; font-size:13px; }
+    .wish-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:24px; }
+    .wish-card {
+      position:relative; min-height:150px; padding:22px;
+      overflow:hidden; border:1px solid rgba(228,190,255,.2); border-radius:20px;
+      background:linear-gradient(145deg,rgba(179,111,214,.2),rgba(255,255,255,.035));
+      box-shadow:0 16px 40px rgba(0,0,0,.14);
+      transform-style:preserve-3d; transition:transform .35s,box-shadow .35s;
+    }
+    .wish-card::after {
+      content:"✦"; position:absolute; right:14px; bottom:6px;
+      color:rgba(232,194,255,.17); font-size:48px;
+    }
+    .wish-card:hover { box-shadow:0 24px 48px rgba(0,0,0,.27); }
+    .wish-card-head { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .wish-card-number { color:#ddb7f3; font:600 14px "Cormorant Garamond",serif; }
+    .wish-delete {
+      position:relative; z-index:1; width:30px; height:30px;
+      border:1px solid rgba(255,255,255,.14); border-radius:50%;
+      color:#e7d6f1; background:rgba(16,5,31,.38); cursor:pointer;
+    }
+    .wish-card p { position:relative; z-index:1; margin:12px 0 0; color:#f2e8fa; line-height:1.65; overflow-wrap:anywhere; }
+    .wish-empty { grid-column:1/-1; padding:22px; color:var(--muted); text-align:center; border:1px dashed rgba(228,190,255,.18); border-radius:18px; }
+
+    .romance-layout { display:grid; grid-template-columns:.9fr 1.1fr; align-items:center; gap:38px; }
+    .romance-copy h2 { margin:12px 0 20px; }
+    .romance-copy p { color:var(--muted); line-height:1.85; max-width:440px; }
+    .romance-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:26px; }
+    .romance-stage-wrap { perspective:1100px; }
+    .romance-stage {
+      --tilt-x:0deg; --tilt-y:0deg;
+      position:relative; min-height:470px; display:grid; place-items:center;
+      overflow:hidden; border:1px solid rgba(232,197,255,.12);
+      border-radius:34px;
+      background:radial-gradient(ellipse at 50% 54%,rgba(119,52,157,.22),transparent 58%),rgba(255,255,255,.018);
+      transform-style:preserve-3d;
+      transition:transform .35s ease-out;
+      transform:rotateX(var(--tilt-y)) rotateY(var(--tilt-x));
+    }
+    .romance-stage::after {
+      content:""; position:absolute; width:80%; height:24px; bottom:54px;
+      border-radius:50%; background:rgba(191,115,239,.16);
+      filter:blur(19px); transform:rotateX(68deg) translateZ(-40px);
+    }
+    .orbit-ring {
+      position:absolute; width:76%; height:37%; border:1px solid rgba(234,197,255,.25);
+      border-radius:50%; transform-style:preserve-3d;
+      box-shadow:0 0 24px rgba(183,109,227,.08);
+    }
+    .orbit-ring.ring-a { transform:rotateX(68deg) rotateZ(-18deg) translateZ(8px); }
+    .orbit-ring.ring-b { width:62%; height:58%; transform:rotateY(66deg) rotateZ(18deg); border-color:rgba(216,162,255,.17); }
+    .orbit-ring.ring-c { width:88%; height:27%; transform:rotateX(74deg) rotateY(-18deg) rotateZ(10deg) translateZ(24px); border-color:rgba(236,212,255,.12); }
+    .orbit-moon {
+      position:absolute; width:124px; height:124px; border-radius:50%;
+      background:radial-gradient(circle at 34% 30%,#fff3ff 0 3%,#e7c2ff 6%,#ae70d3 37%,#592878 72%,#2b103e 100%);
+      box-shadow:inset -18px -20px 36px rgba(29,7,43,.52),0 0 70px rgba(189,126,230,.38);
+      transform:translateZ(38px); animation:moonPulse 4s ease-in-out infinite;
+    }
+    .orbit-moon::after {
+      content:""; position:absolute; inset:12px; border:1px solid rgba(255,255,255,.28);
+      border-radius:50%; transform:rotateX(68deg) rotateZ(-18deg);
+    }
+    @keyframes moonPulse { 50% { box-shadow:inset -18px -20px 36px rgba(29,7,43,.52),0 0 90px rgba(207,143,249,.56); } }
+    .orbit-heart {
+      position:absolute; z-index:3; left:50%; top:50%;
+      margin:-27px 0 0 -27px; color:#f6dcff;
+      font:64px/1 "DM Sans",sans-serif;
+      text-shadow:1px 1px #b979df,2px 2px #a564cb,3px 3px #8e4db6,4px 4px #773da0,5px 5px #653187,6px 6px #54276f,0 0 28px rgba(237,193,255,.8);
+      transform-style:preserve-3d;
+      animation:heartOrbit 10s linear infinite;
+      filter:drop-shadow(0 10px 12px rgba(35,8,50,.45));
+    }
+    .orbit-heart.heart-two {
+      color:#d5a5f2; font-size:48px;
+      text-shadow:1px 1px #a76bcb,2px 2px #8e54b0,3px 3px #754296,4px 4px #5f347e,0 0 26px rgba(214,157,249,.75);
+      animation-duration:14s; animation-direction:reverse; animation-delay:-4s;
+    }
+    @keyframes heartOrbit {
+      from { transform:rotateY(0deg) translateX(145px) translateZ(34px) rotateY(0deg) scale(.82); }
+      50% { transform:rotateY(180deg) translateX(145px) translateZ(-34px) rotateY(-180deg) scale(1.08); }
+      to { transform:rotateY(360deg) translateX(145px) translateZ(34px) rotateY(-360deg) scale(.82); }
+    }
+    .rose-petal {
+      position:absolute; z-index:2; width:13px; height:19px;
+      border-radius:90% 8% 90% 8%;
+      background:linear-gradient(145deg,#f3d4ff,#b26bd4 60%,#71378f);
+      box-shadow:0 0 18px rgba(222,167,255,.42);
+      animation:petalDance var(--petal-speed) ease-in-out infinite alternate;
+      animation-delay:var(--petal-delay);
+      transform:translate3d(var(--petal-x),var(--petal-y),var(--petal-z)) rotate(var(--petal-rotate));
+    }
+    @keyframes petalDance {
+      from { margin-top:-12px; rotate:-24deg; }
+      to { margin-top:22px; rotate:38deg; }
+    }
+    .romance-stage.fast-orbit .orbit-heart { animation-duration:3.5s; }
+    .romance-stage.fast-orbit .heart-two { animation-duration:5s; }
+    .orbit-caption {
+      position:absolute; z-index:4; bottom:22px; left:0; right:0;
+      color:#ddc5eb; font:italic 20px "Cormorant Garamond",serif; text-align:center;
+      text-shadow:0 2px 10px #180720;
+    }
+
+    .secret-card {
+      max-width:760px; margin:56px auto 0; padding:34px;
+      text-align:center; border:1px dashed rgba(221,176,255,.28);
+      border-radius:24px; background:rgba(255,255,255,.035);
+    }
+    .secret-card h3 { font-size:34px; }
+    .secret-text { min-height:54px; color:var(--muted); font-size:17px; line-height:1.7; }
+
+    .pure-3d-section {
+      min-height:560px; display:grid; place-items:center; overflow:hidden;
+      border-bottom:1px solid rgba(255,255,255,.06);
+      perspective:1000px;
+    }
+    .rose-3d {
+      position:relative; width:270px; height:270px;
+      transform-style:preserve-3d;
+      animation:roseFloat 7s ease-in-out infinite;
+    }
+    .rose-3d::before {
+      content:""; position:absolute; left:50%; top:50%;
+      width:150px; height:150px; margin:-75px 0 0 -75px;
+      border:1px solid rgba(243,210,255,.28); border-radius:50%;
+      box-shadow:0 0 40px rgba(184,94,255,.22), inset 0 0 38px rgba(184,94,255,.12);
+      transform:rotateX(70deg) translateZ(-40px);
+    }
+    .rose-heart {
+      position:absolute; left:50%; top:50%;
+      width:118px; height:118px; margin:-59px 0 0 -59px;
+      transform-style:preserve-3d;
+      animation:roseHeartTurn 12s linear infinite;
+    }
+    .rose-heart::before,
+    .rose-heart::after {
+      content:""; position:absolute; left:50%; top:50%;
+      width:82px; height:82px; margin:-41px 0 0 -41px;
+      border-radius:50%;
+      background:radial-gradient(circle at 35% 30%,#fff 0 3%,#edc8ff 14%,#be73df 48%,#6d2d8e 100%);
+      box-shadow:0 0 26px rgba(221,172,255,.7), inset -12px -14px 22px rgba(78,25,100,.48);
+    }
+    .rose-heart::before { transform:rotateY(90deg) translateZ(42px); }
+    .rose-heart::after { transform:rotateX(90deg) translateZ(42px); }
+    .rose-core {
+      position:absolute; left:50%; top:50%; z-index:3;
+      color:#fff2ff; font-size:82px; line-height:1;
+      text-shadow:2px 2px #c48bea,4px 4px #9a59bd,6px 6px #71368f,0 0 30px #dba2ff;
+      transform:translate(-50%,-50%) translateZ(80px);
+    }
+    .rose-orb {
+      position:absolute; left:50%; top:50%;
+      width:12px; height:12px; margin:-6px 0 0 -6px;
+      border-radius:50%;
+      background:var(--rose-color);
+      box-shadow:0 0 12px var(--rose-color), 0 0 24px var(--rose-color);
+      transform-style:preserve-3d;
+      animation:roseOrbit var(--rose-speed) linear infinite;
+      animation-delay:var(--rose-delay);
+    }
+    .rose-particle {
+      position:absolute; left:50%; top:50%;
+      width:9px; height:14px; margin:-7px 0 0 -4px;
+      border-radius:90% 8% 90% 8%;
+      background:linear-gradient(145deg,#ffeaff,#c17adf 65%,#71378f);
+      box-shadow:0 0 14px rgba(231,177,255,.48);
+      transform-style:preserve-3d;
+      animation:rosePetalOrbit var(--rose-speed) linear infinite reverse;
+      animation-delay:var(--rose-delay);
+    }
+    @keyframes roseFloat {
+      0%,100% { transform:translateY(12px) rotateX(-8deg) rotateY(-10deg); }
+      50% { transform:translateY(-18px) rotateX(8deg) rotateY(12deg); }
+    }
+    @keyframes roseHeartTurn {
+      from { transform:rotateX(12deg) rotateY(0deg) rotateZ(-3deg); }
+      to { transform:rotateX(12deg) rotateY(360deg) rotateZ(-3deg); }
+    }
+    @keyframes roseOrbit {
+      from { transform:rotateY(var(--rose-angle)) translateX(var(--rose-radius)) rotateY(calc(var(--rose-angle) * -1)) translateZ(var(--rose-depth)); }
+      to { transform:rotateY(calc(var(--rose-angle) + 360deg)) translateX(var(--rose-radius)) rotateY(calc((var(--rose-angle) + 360deg) * -1)) translateZ(var(--rose-depth)); }
+    }
+    @keyframes rosePetalOrbit {
+      from { transform:rotateY(var(--rose-angle)) translateX(var(--rose-radius)) translateZ(var(--rose-depth)) rotateZ(0deg); }
+      to { transform:rotateY(calc(var(--rose-angle) + 360deg)) translateX(var(--rose-radius)) translateZ(var(--rose-depth)) rotateZ(360deg); }
+    }
+    @media (max-width:520px) {
+      .pure-3d-section { min-height:430px; }
+      .rose-3d { width:220px; height:220px; transform:scale(.82); }
+    }
+
+    .footer {
+      min-height:260px; display:grid; place-items:center;
+      text-align:center; border-top:1px solid rgba(255,255,255,.06);
+      background:rgba(0,0,0,.12);
+      position:relative;
+      overflow:hidden;
+    }
+    .footer h2 { font-size:clamp(38px,7vw,70px); }
+    .footer p { color:var(--muted); }
+    .footer .reveal { position:relative; z-index:3; }
+    .final-fireworks {
+      position:absolute; inset:0; z-index:2; pointer-events:none;
+      perspective:900px; transform-style:preserve-3d;
+    }
+    .firework-burst {
+      position:absolute; width:8px; height:8px;
+      transform-style:preserve-3d;
+    }
+    .firework-spark {
+      position:absolute; left:50%; top:50%; width:7px; height:7px;
+      border-radius:50%; background:var(--spark-color);
+      box-shadow:0 0 10px var(--spark-color), 0 0 22px var(--spark-color);
+      animation:firework3D 1.9s cubic-bezier(.12,.7,.18,1) forwards;
+    }
+    .firework-spark.heart {
+      width:auto; height:auto; border-radius:0; background:transparent;
+      font-size:17px; box-shadow:none;
+    }
+    @keyframes firework3D {
+      0% { opacity:0; transform:translate3d(0,0,0) scale(.15) rotateY(0deg); }
+      12% { opacity:1; }
+      65% { opacity:1; }
+      100% {
+        opacity:0;
+        transform:translate3d(var(--spark-x),var(--spark-y),var(--spark-z)) scale(var(--spark-scale)) rotateY(220deg);
+      }
+    }
+    .firework-repeat {
+      position:relative; z-index:4; margin-top:18px;
+    }
+    body.footer-visible .music-dock,
+    body.footer-visible .music-button,
+    body.footer-visible .motion-button {
+      opacity:0;
+      pointer-events:none;
+    }
+
+    @media (max-width: 850px) {
+      .nav a { padding: 9px 8px; }
+      .nav a:nth-child(4), .nav a:nth-child(5), .nav a:nth-child(6), .nav a:nth-child(7) { display: none; }
+      .section { padding-left: 18px; padding-right: 18px; }
+      .hero { grid-template-columns: 1fr; text-align: center; padding-top: 130px; }
+      .hero-note { margin-left: auto; margin-right: auto; }
+      .hero-actions, .countdown { justify-content: center; }
+      .relationship-dates { justify-content:center; }
+      .orb-stage { height: 430px; order: -1; }
+      .orb { width: min(350px, 78vw); }
+      .intro { grid-template-columns: 1fr; gap: 44px; }
+      .polaroid { height: 460px; }
+      .story-card { padding: 34px 28px; }
+      .reasons { grid-template-columns:1fr; }
+      .wish-list { grid-template-columns:1fr; }
+      .gift-area { grid-template-columns:1fr; gap:20px; }
+      .gift-scene { height:280px; }
+      .romance-layout { grid-template-columns:1fr; gap:18px; }
+      .romance-stage { min-height:360px; }
+      .carousel-stage { --carousel-depth:180px; --carousel-depth-negative:-180px; height:350px; }
+      .carousel-card { width:146px; height:198px; margin:-99px 0 0 -73px; }
+      .carousel-title { font-size:23px; }
+      @keyframes carouselSpin { to { transform:translateZ(var(--carousel-depth-negative)) rotateY(-360deg); } }
+      @keyframes heartOrbit {
+        from { transform:rotateY(0deg) translateX(105px) translateZ(24px) rotateY(0deg) scale(.78); }
+        50% { transform:rotateY(180deg) translateX(105px) translateZ(-24px) rotateY(-180deg) scale(1.02); }
+        to { transform:rotateY(360deg) translateX(105px) translateZ(24px) rotateY(-360deg) scale(.78); }
+      }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 190px; }
+      .memory:nth-child(n) { grid-column: span 1; grid-row: span 1; }
+      .memory:nth-child(1) { grid-column: span 2; }
+    }
+    @media (max-width: 520px) {
+      .nav { width: calc(100% - 16px); }
+      .nav a { font-size: 10px; }
+      .hero h1 { font-size: 68px; }
+      .orb-stage { height: 370px; }
+      .countdown { gap: 6px; }
+      .time-card { padding: 12px 4px 10px; border-radius: 14px; }
+      .time-card strong { font-size: 27px; }
+      .polaroid { height: 380px; }
+      .gallery-head { align-items:start; flex-direction: column; }
+      .gallery-grid { grid-auto-rows: 160px; }
+      .milestone { grid-template-columns: 76px 1fr; gap: 18px; }
+      .milestone::before { left: 64px; }
+      .month::after { left: 57px; }
+      .month { font-size: 18px; }
+      .milestone-card { padding: 20px; }
+      .letter::before { font-size: 130px; right: 20px; }
+      .motion-button { right: 72px; min-height: 44px; padding: 0 10px; font-size: 11px; }
+      .lightbox { padding: 18px; }
+      .lightbox-arrow.prev { left: -10px; }
+      .lightbox-arrow.next { right: -10px; }
+      .music-dock { left:12px; right:12px; bottom:72px; justify-content:space-between; }
+      .music-meta strong { font-size:13px; }
+      .volume-control input { width:82px; }
+      .carousel-stage { --carousel-depth:145px; --carousel-depth-negative:-145px; height:300px; }
+      .carousel-card { width:126px; height:174px; margin:-87px 0 0 -63px; padding:14px; }
+      .carousel-title { font-size:21px; }
+      .carousel-number { font-size:10px; }
+      .carousel-count { min-width:120px; font-size:11px; }
+      .carousel-control { width:38px; height:38px; }
+      .carousel-controls { gap:9px; }
+      @keyframes carouselSpin { to { transform:translateZ(var(--carousel-depth-negative)) rotateY(-360deg); } }
+    }
+  </style>
+</head>
+<body>
+  <div class="intro-screen" id="introScreen">
+    <div class="intro-box">
+      <div class="intro-heart">♡</div>
+      <div class="eyebrow">Untuk istriku Arissa Zulaikha</div>
+      <h2 id="introHeading">Cerita kita<br>menunggu waktunya.</h2>
+      <p class="intro-lock-note" id="introMessage">Sebuah kejutan manis sudah menunggu. Cerita kita akan tiba.</p>
+      <div class="intro-countdown" id="lockCountdown" aria-label="Hitung mundur menuju waktu pembukaan">
+        <div class="intro-time-card"><strong id="lockDays">00</strong><span>Hari</span></div>
+        <div class="intro-time-card"><strong id="lockHours">00</strong><span>Jam</span></div>
+        <div class="intro-time-card"><strong id="lockMinutes">00</strong><span>Menit</span></div>
+        <div class="intro-time-card"><strong id="lockSeconds">00</strong><span>Detik</span></div>
+      </div>
+      <button class="button" id="openStory" type="button" disabled>Buka Kejutan ♡</button>
+    </div>
+  </div>
+
+  <div class="progress" id="progress"></div>
+  <div class="stars" id="stars"></div>
+
+  <nav class="nav" aria-label="Navigasi" data-anniversary-locked inert aria-hidden="true">
+    <a href="#home" class="active">Awal</a>
+    <a href="#story">Cerita</a>
+    <a href="#memories">Foto</a>
+    <a href="#orbit">Orbit cinta</a>
+    <a href="#timeline">Perjalanan</a>
+    <a href="#wishes">Harapan</a>
+    <a href="#letter">Surat</a>
+  </nav>
+
+  <main data-anniversary-locked inert aria-hidden="true">
+    <section class="section hero" id="home">
+      <div class="container" style="display:contents">
+        <div class="hero-copy reveal">
+          <div class="eyebrow">7 bulan · Satu cerita</div>
+          <h1>Arissa <span>Zulaikha</span></h1>
+          <p class="hero-note subtext">Tujuh bulan denganmu terasa singkat, hangat, dan seperti tempat pulang yang selalu kutunggu.</p>
+          <div class="hero-actions">
+            <a class="button" href="#story">Mulai perjalanan <span>↓</span></a>
+            <button class="button secondary" id="wishButton" type="button">✦ Kirim cinta</button>
+          </div>
+          <div class="relationship-dates" aria-label="Periode perayaan">
+            <div><span>Dimulai</span><strong>28 Mei 2026</strong></div>
+            <span class="date-arrow" aria-hidden="true">→</span>
+            <div><span>Bulan ke-7</span><strong>28 Desember 2026</strong></div>
+          </div>
+          <p class="countdown-caption">Hitung mundur menuju 28 Desember 2026</p>
+          <div class="countdown" aria-label="Hitung mundur menuju hari anniversary">
+            <div class="time-card"><strong id="days">00</strong><span>Hari</span></div>
+            <div class="time-card"><strong id="hours">00</strong><span>Jam</span></div>
+            <div class="time-card"><strong id="minutes">00</strong><span>Menit</span></div>
+            <div class="time-card"><strong id="seconds">00</strong><span>Detik</span></div>
+          </div>
+        </div>
+        <div class="orb-stage reveal" id="orbStage">
+          <div class="ring one"></div>
+          <div class="ring two"></div>
+          <span class="orb-spark">✦</span>
+          <span class="orb-spark">♡</span>
+          <span class="orb-spark">7</span>
+          <div class="orb" id="orb">
+            <div class="orb-heart">♡</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="story">
+      <div class="container intro">
+        <div class="polaroid-wrap reveal">
+          <div class="polaroid">
+            <div class="placeholder"></div>
+            <div class="polaroid-caption">Arissa & Aku · 7 bulan</div>
+          </div>
+        </div>
+        <article class="story-card reveal">
+          <div class="eyebrow">Tentang kita</div>
+          <h2>Setiap hari,<br>selalu bersamamu.</h2>
+          <p>Dari obrolan kecil yang tak pernah terasa sepi, sampai tawa yang membuat semua hal terasa lebih ringan. Kita tumbuh bukan lewat hari-hari sempurna, tetapi lewat kesediaan untuk saling mengerti.</p>
+          <p>Terima kasih sudah menjadi tempat yang aman untuk berbagi cerita, memeluk lelah, dan melangkah bersama ke depan sayang.</p>
+          <div class="love-meter" id="loveMeter">
+            <div class="love-meter-head"><span>Rasa sayang untukmu</span><strong id="lovePercent">0%</strong></div>
+            <div class="meter-track"><div class="meter-fill"></div></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="memories">
+      <div class="container">
+        <div class="gallery-head reveal">
+          <div>
+            <div class="eyebrow">Galeri kenangan</div>
+            <h2 style="margin-top:12px">Foto KIta.</h2>
+          </div>
+          <p class="subtext" style="max-width:360px">Tempat untuk lima momen terbaik foto-foto kita berdua yang menyimpan kebahagiaan.</p>
+        </div>
+        <div class="gallery-grid reveal">
+          <button class="memory" type="button" aria-label="Buka kenangan: Foto Pertama"><div class="placeholder"></div><span class="memory-label">Foto Pertama</span></button>
+          <button class="memory" type="button" aria-label="Buka kenangan: Foto Kedua"><div class="placeholder"></div><span class="memory-label">Foto Kedua</span></button>
+          <button class="memory" type="button" aria-label="Buka kenangan: Foto Ketiga"><div class="placeholder"></div><span class="memory-label">Foto Ketiga</span></button>
+          <button class="memory" type="button" aria-label="Buka kenangan: Foto Keempat"><div class="placeholder"></div><span class="memory-label">Foto Keempat</span></button>
+          <button class="memory" type="button" aria-label="Buka kenangan: Foto Kelima"><div class="placeholder"></div><span class="memory-label">Foto Kelima</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="carouselMemories">
+      <div class="container">
+        <div class="gallery-head reveal">
+          <div>
+            <div class="eyebrow">Kenangan dalam orbit</div>
+            <h2 style="margin-top:12px">Putar foto kita.</h2>
+          </div>
+          <p class="subtext" style="max-width:360px">Geser untuk meihat dari sudut yang berbeda. Ketuk salah satu kartu untuk membukanya lebih besar.</p>
+        </div>
+        <div class="carousel-stage reveal" id="carouselStage" aria-label="Carousel kenangan 3D">
+          <div class="carousel-ring" id="carouselRing">
+            <button class="carousel-card" type="button" data-index="0" aria-label="Buka kenangan Foto Arissa">
+              <span class="carousel-number">MEMORY 01</span><strong class="carousel-title">Foto Arissa</strong>
+            </button>
+            <button class="carousel-card" type="button" data-index="1" aria-label="Buka kenangan Foto Fadlan">
+              <span class="carousel-number">MEMORY 02</span><strong class="carousel-title">Foto Fadlan</strong>
+            </button>
+            <button class="carousel-card" type="button" data-index="2" aria-label="Buka kenangan Foto Arissa">
+              <span class="carousel-number">MEMORY 03</span><strong class="carousel-title">Foto Arissa</strong>
+            </button>
+            <button class="carousel-card" type="button" data-index="3" aria-label="Buka kenangan Foto Fadlan">
+              <span class="carousel-number">MEMORY 04</span><strong class="carousel-title">Foto Fadlan</strong>
+            </button>
+            <button class="carousel-card" type="button" data-index="4" aria-label="Buka kenangan Foto Arissa">
+              <span class="carousel-number">MEMORY 05</span><strong class="carousel-title">Foto Arissa</strong>
+            </button>
+          </div>
+          <button class="carousel-control carousel-arrow prev" id="carouselPrev" type="button" aria-label="Kenangan sebelumnya">‹</button>
+          <button class="carousel-control carousel-arrow next" id="carouselNext" type="button" aria-label="Kenangan berikutnya">›</button>
+        </div>
+        <div class="carousel-controls">
+          <span class="carousel-count" id="carouselCount" aria-live="polite">Kenangan 1 / 5</span>
+          <button class="carousel-spin" id="carouselSpin" type="button" aria-pressed="false">✧ Putar otomatis</button>
+        </div>
+        <p class="carousel-hint">Gunakan panah, geser, atau sentuh kartu untuk membuka kenangan.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="gallery-head reveal">
+          <div>
+            <div class="eyebrow">7 alasan kecil</div>
+            <h2 style="margin-top:12px">Mengapa kamu<br>begitu istimewa.</h2>
+          </div>
+          <p class="subtext" style="max-width:360px">Tidak perlu alasan yang sempurna. Kadang hal sederhana justru paling sulit dilupakan.</p>
+        </div>
+        <div class="reasons reveal">
+          <article class="reason-card"><div class="number">01</div><h3>Senyum kamu</h3><p>Adanya senyum kamu yang membuat hari aku yang berat terasa sedikit lebih ringan sayang.</p></article>
+          <article class="reason-card"><div class="number">02</div><h3>Cara peduli kamu</h3><p>Perhatian kecil yang selalu datang tepat disaat aku mulai cape sayang.</p></article>
+          <article class="reason-card"><div class="number">03</div><h3>Tawa kamu</h3><p>Suara kamu selalu berhasil mengubah suasana menjadi hangat dan tenang banget sayang.</p></article>
+          <article class="reason-card"><div class="number">04</div><h3>Kamu mendengar</h3><p>Bahkan untuk cerita yang biasa, kamu selalu punya waktu buat dengerin aku sayang.</p></article>
+          <article class="reason-card"><div class="number">05</div><h3>Kita tumbuh</h3><p>Kita belajar, berubah, dan tetap memilih untuk melangkah bersama selamanya.</p></article>
+          <article class="reason-card"><div class="number">06</div><h3>Kamu pulang</h3><p>Hati aku merasa tenang ketika ada kamu di setiap cerita yang aku jalani dan aku lewati sayang.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="surprise">
+      <div class="container gift-area">
+        <div class="gift-copy reveal">
+          <div class="eyebrow">Kejutan kecil untukmu</div>
+          <h2>Satu hadiah,<br>banyak rasa.</h2>
+          <p>Ada sesuatu yang kusimpan khusus untukmu. Sentuh hadiahnya dan lihat apa yang tersembunyi di dalamnya.</p>
+          <div class="gift-scene">
+            <button class="gift-button" id="giftButton" type="button" aria-label="Buka hadiah 3D" aria-expanded="false" aria-controls="giftMessage">
+              <div class="gift-box">
+                <span class="gift-heart">♡</span>
+                <div class="gift-body">
+                  <div class="gift-face front"><span class="gift-ribbon"></span></div>
+                  <div class="gift-face back"><span class="gift-ribbon"></span></div>
+                  <div class="gift-face left"><span class="gift-ribbon"></span></div>
+                  <div class="gift-face right"><span class="gift-ribbon"></span></div>
+                  <div class="gift-face top"><span class="gift-ribbon"></span></div>
+                  <div class="gift-face bottom"></div>
+                </div>
+                <div class="gift-lid">
+                  <div class="gift-face front"><span class="gift-ribbon"></span></div>
+                  <div class="gift-face back"><span class="gift-ribbon"></span></div>
+                  <div class="gift-face left"><span class="gift-ribbon"></span></div>
+                  <div class="gift-face right"><span class="gift-ribbon"></span></div>
+                  <div class="gift-face top"><span class="gift-ribbon"></span><span class="gift-bow"></span></div>
+                  <div class="gift-face bottom"></div>
+                </div>
+              </div>
+            </button>
+          </div>
+        </div>
+        <article class="gift-note reveal" id="giftMessage" aria-live="polite">
+          <div class="eyebrow">Untuk Arissa Sabani</div>
+          <h3 id="giftTitle">Hadiahmu menunggu</h3>
+          <p id="giftText">Buka kotak ungu itu untuk menemukan pesan kecil dari hati aku.</p>
+          <button class="button secondary" id="newNoteButton" type="button" disabled>Pesan cinta berikutnya</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="wishes">
+      <div class="container wish-panel reveal">
+        <div class="gallery-head">
+          <div>
+            <div class="eyebrow">Ruang untuk masa depan</div>
+            <h2 style="margin-top:12px">Harapan kita.</h2>
+          </div>
+          <p class="subtext" style="max-width:360px">Tuliskan hal kecil atau besar yang ingin kita lakukan bersama. Setiap harapan dan kenyataan akan jadi kartu kecil di galeri 3D ini sayang.</p>
+        </div>
+        <form class="wish-form" id="wishForm">
+          <label for="wishInput">Apa yang ingin kita wujudkan bersama babyyy?</label>
+          <textarea id="wishInput" maxlength="120" placeholder="Contoh: Mempunyai nayen tiya el naya..." required></textarea>
+          <div class="wish-form-bottom">
+            <small id="wishCount">0 / 120 karakter</small>
+            <button class="button" type="submit">Simpan harapan kita ✦</button>
+          </div>
+          <div class="wish-status" id="wishStatus" role="status" aria-live="polite"></div>
+        </form>
+        <div class="wish-list" id="wishList" aria-live="polite"></div>
+        <p class="wish-storage-note">Harapan tersimpan hanya di browser dan perangkat ini.</p>
+      </div>
+    </section>
+
+    <section class="section" id="orbit">
+      <div class="container romance-layout">
+        <div class="romance-copy reveal">
+          <div class="eyebrow">Seperti bintang dan langit</div>
+          <h2>Dua hati,<br>satu orbit.</h2>
+          <p>Ke mana pun hari membawa kita, selalu ada jalan untuk kembali saling menemukan. Lihat hati-hati kecil ini menari di bawah cahaya ungu kita.</p>
+          <div class="romance-actions">
+            <button class="button secondary" id="orbitSpeed" type="button" aria-pressed="false">✧ Percepat orbit</button>
+            <button class="button" id="sendOrbitLove" type="button">Kirim cinta ♡</button>
+          </div>
+          <p id="orbitStatus" role="status" aria-live="polite"></p>
+        </div>
+        <div class="romance-stage-wrap reveal">
+          <div class="romance-stage" id="romanceStage" aria-label="Dua hati bergerak mengorbit sebuah bulan ungu">
+            <div class="orbit-ring ring-a"></div>
+            <div class="orbit-ring ring-b"></div>
+            <div class="orbit-ring ring-c"></div>
+            <div class="orbit-moon"></div>
+            <span class="orbit-heart" aria-hidden="true">♥</span>
+            <span class="orbit-heart heart-two" aria-hidden="true">♥</span>
+            <div class="orbit-caption">Tetap sama aku seperti hati ungu kita ya sayang ♡</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="timeline">
+      <div class="container timeline reveal">
+        <div class="eyebrow" style="text-align:center">Perjalanan 7 bulan</div>
+        <h2>Setiap bulan<br>berarti.</h2>
+        <div class="milestone">
+          <div class="month">Bulan 1</div>
+          <div class="milestone-card"><h3>Awal yang hangat</h3><p>Kita mengenal satu sama lain dan menemukan rasa nyaman yang begitu cepat tumbuh.</p></div>
+        </div>
+        <div class="milestone">
+          <div class="month">Bulan 2</div>
+          <div class="milestone-card"><h3>Lebih dekat</h3><p>Hari-hari mulai dipenuhi cerita, candaan kecil, dan harapan sederhana.</p></div>
+        </div>
+        <div class="milestone">
+          <div class="month">Bulan 3</div>
+          <div class="milestone-card"><h3>Nyaman bersamamu</h3><p>Kita belajar bahwa cinta juga ada dalam perhatian, bukan hanya kata-kata yang indah.</p></div>
+        </div>
+        <div class="milestone">
+          <div class="month">Bulan 4</div>
+          <div class="milestone-card"><h3>Melalui bersama</h3><p>Tak selalu mudah, namun kita memilih untuk tetap mendengar dan saling memahami.</p></div>
+        </div>
+        <div class="milestone">
+          <div class="month">Bulan 5</div>
+          <div class="milestone-card"><h3>Tumbuh bersama</h3><p>Kita semakin mengenal kekuatan, kelemahan, dan mimpi yang ingin terus diperjuangkan bersama.</p></div>
+        </div>
+        <div class="milestone">
+          <div class="month">Bulan 6</div>
+          <div class="milestone-card"><h3>Lebih bermakna</h3><p>Setiap momen biasa berubah menjadi kenangan yang ingin selalu aku simpan.</p></div>
+        </div>
+        <div class="milestone">
+          <div class="month">Bulan 7</div>
+          <div class="milestone-card"><h3>Masih memilihmu</h3><p>Hari ini bukan akhir dari cerita, hanya satu halaman indah yang akan kita baca bersama.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section quote-section">
+      <div class="quote-box reveal">
+        <div class="quote-mark">“</div>
+        <div class="quote-text" id="quoteText">Tujuh bulan, dan aku masih memilih kamu setiap hari sayang.</div>
+        <div class="quote-dots" id="quoteDots">
+          <button class="quote-dot active" type="button" aria-label="Kutipan 1"></button>
+          <button class="quote-dot" type="button" aria-label="Kutipan 2"></button>
+          <button class="quote-dot" type="button" aria-label="Kutipan 3"></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section letter-section" id="letter">
+      <article class="letter reveal">
+        <div class="eyebrow">Untuk Arissa Zulaikha Tercinta</div>
+        <h2>Surat kecil,<br>rasa yang besar.</h2>
+        <p>Terima kasih sudah hadir dan tetap memilih untuk berjalan bersamaku. Semoga kita selalu memiliki keberanian untuk membangun, kesabaran untuk memahami, dan waktu untuk saling merayakan.</p>
+        <p>Di bulan ke tujuh ini, aku ingin kita terus tumbuh—bukan menjadi sempurna, tapi menjadi lebih baik, bersama.</p>
+        <div class="signature">Happy 7th Monthsary Istriku ♡</div>
+        <div class="secret-card">
+          <h3>Pesan rahasia</h3>
+          <p class="secret-text" id="secretText">Ada satu pesan yang hanya bisa dibuka untukmu...</p>
+          <button class="button secondary" id="secretButton" type="button">Buka pesan rahasia</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="pure-3d-section" id="romantic3D" aria-hidden="true" data-anniversary-locked inert>
+      <div class="rose-3d">
+        <div class="rose-heart"><span class="rose-core">♥</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" data-anniversary-locked inert aria-hidden="true">
+    <div class="final-fireworks" id="finalFireworks" aria-hidden="true"></div>
+    <div class="reveal">
+      <div class="eyebrow">7 bulan, dan masih kita sayang</div>
+      <h2>Arissa Zulaikha ♡</h2>
+      <p>Terima kasih sudah menjadi bagian paling indah dalam perjalanan ini.</p>
+      <button class="button secondary firework-repeat" id="fireworkRepeat" type="button">✦ Petasan lagi</button>
+    </div>
+  </footer>
+
+  <div class="music-dock" aria-label="Pemutar lagu" data-anniversary-locked inert aria-hidden="true">
+    <div class="music-meta"><strong>Lagu pilihanmu</strong><span>Diputar saat cerita dibuka</span></div>
+    <label class="volume-control" for="musicVolume">Volume
+      <input id="musicVolume" type="range" min="0" max="1" step="0.01" value="0.7" aria-label="Atur volume lagu">
+    </label>
+    <span class="music-status" id="musicStatus" role="status" aria-live="polite"></span>
+  </div>
+  <video id="musicVideo" src="./lagu-arissa.mp4" preload="auto" loop playsinline hidden></video>
+  <button class="music-button" id="musicButton" type="button" title="Putar lagu" aria-label="Putar lagu" data-anniversary-locked inert aria-hidden="true">♫</button>
+  <button class="motion-button" id="motionButton" type="button" aria-pressed="false" data-anniversary-locked inert aria-hidden="true">❚❚ Jeda animasi</button>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Galeri kenangan" aria-hidden="true">
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Tutup galeri">×</button>
+      <button class="lightbox-arrow prev" id="lightboxPrev" type="button" aria-label="Kenangan sebelumnya">‹</button>
+      <div class="lightbox-photo" id="lightboxPhoto">♡</div>
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+      <button class="lightbox-arrow next" id="lightboxNext" type="button" aria-label="Kenangan berikutnya">›</button>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("openStory").addEventListener("click", () => {
+      if (Date.now() < anniversaryTarget && location.hash.toLowerCase() !== "#bukaduluan") return;
+      document.getElementById("introScreen").classList.add("opened");
+      document.body.style.overflow = "";
+      playMusic();
+    });
+    document.body.style.overflow = "hidden";
+
+    const floatSymbols = ["♡", "✦", "❀", "7"];
+    for (let i = 0; i < 18; i++) {
+      const item = document.createElement("span");
+      item.className = "floating-3d";
+      item.textContent = floatSymbols[i % floatSymbols.length];
+      item.style.setProperty("--size", (14 + Math.random() * 26) + "px");
+      item.style.setProperty("--left", (Math.random() * 100) + "%");
+      item.style.setProperty("--alpha", (.24 + Math.random() * .5).toFixed(2));
+      item.style.setProperty("--duration", (12 + Math.random() * 16) + "s");
+      item.style.setProperty("--delay", (-Math.random() * 20) + "s");
+      item.style.setProperty("--drift", ((Math.random() - .5) * 180) + "px");
+      document.body.appendChild(item);
+    }
+
+    const starField = document.getElementById("stars");
+    for (let i = 0; i < 55; i++) {
+      const star = document.createElement("span");
+      star.className = "star";
+      star.style.left = Math.random() * 100 + "%";
+      star.style.top = Math.random() * 100 + "%";
+      star.style.setProperty("--speed", (1.5 + Math.random() * 3) + "s");
+      star.style.animationDelay = Math.random() * 3 + "s";
+      starField.appendChild(star);
+    }
+
+    const rose3D = document.querySelector(".rose-3d");
+    const roseColors = ["#e6b9ff", "#fff5ff", "#b85eff", "#ffb8dc", "#d78aff"];
+    for (let i = 0; i < 48; i++) {
+      const particle = document.createElement("span");
+      particle.className = i % 3 === 0 ? "rose-particle" : "rose-orb";
+      particle.style.setProperty("--rose-angle", (i * 15) + "deg");
+      particle.style.setProperty("--rose-radius", (82 + (i % 5) * 18) + "px");
+      particle.style.setProperty("--rose-depth", ((i % 2 ? 1 : -1) * (24 + (i % 4) * 18)) + "px");
+      particle.style.setProperty("--rose-speed", (8 + (i % 6) * 1.2) + "s");
+      particle.style.setProperty("--rose-delay", (-i * .35) + "s");
+      particle.style.setProperty("--rose-color", roseColors[i % roseColors.length]);
+      rose3D.appendChild(particle);
+    }
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add("visible");
+      });
+    }, { threshold: 0.14 });
+    document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+
+    document.querySelectorAll(".memory, .reason-card, .story-card").forEach(card => {
+      card.addEventListener("pointermove", event => {
+        if (window.matchMedia("(pointer: coarse)").matches) return;
+        const rect = card.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - .5;
+        const y = (event.clientY - rect.top) / rect.height - .5;
+        card.style.transform = `perspective(900px) translateY(-8px) rotateX(${y * -8}deg) rotateY(${x * 10}deg) scale(1.015)`;
+      });
+      card.addEventListener("pointerleave", () => {
+        card.style.transform = "";
+      });
+    });
+
+    const loveMeter = document.getElementById("loveMeter");
+    const lovePercent = document.getElementById("lovePercent");
+    const loveObserver = new IntersectionObserver(entries => {
+      if (!entries[0].isIntersecting) return;
+      loveMeter.classList.add("done");
+      let value = 0;
+      const counter = setInterval(() => {
+        value += 2;
+        lovePercent.textContent = Math.min(value, 100) + "%";
+        if (value >= 100) clearInterval(counter);
+      }, 35);
+      loveObserver.disconnect();
+    }, { threshold: .5 });
+    loveObserver.observe(loveMeter);
+
+    const quotes = [
+      "Tujuh bulan, dan aku masih sama kamu sampai saat ini sayangg.",
+      "Bersama kamu, hal sederhana pun terasa istimewa banget babyyy.",
+      "Semoga kita selalu punya waktu untuk saling pulang yaa sayangg."
+    ];
+    let quoteIndex = 0;
+    const quoteText = document.getElementById("quoteText");
+    const quoteDots = [...document.querySelectorAll(".quote-dot")];
+    function showQuote(index) {
+      quoteIndex = index;
+      quoteText.style.opacity = "0";
+      quoteText.style.transform = "translateY(8px)";
+      setTimeout(() => {
+        quoteText.textContent = quotes[index];
+        quoteText.style.transition = ".5s";
+        quoteText.style.opacity = "1";
+        quoteText.style.transform = "translateY(0)";
+      }, 180);
+      quoteDots.forEach((dot, dotIndex) => dot.classList.toggle("active", dotIndex === index));
+    }
+    quoteDots.forEach((dot, index) => dot.addEventListener("click", () => showQuote(index)));
+    setInterval(() => showQuote((quoteIndex + 1) % quotes.length), 5000);
+
+    document.getElementById("secretButton").addEventListener("click", () => {
+      document.getElementById("secretText").textContent =
+        "Aku mencintaimu bukan hanya pada hari yang mudah, tetapi juga pada setiap proses yang membawa kita menjadi lebih kuat.";
+      const button = document.getElementById("secretButton");
+      button.textContent = "Pesan telah terbuka ♡";
+      button.disabled = true;
+    });
+
+    const giftButton = document.getElementById("giftButton");
+    const giftNotes = [
+      "Arissa Sabani, semoga kamu selalu ingat: ada seseorang yang bersyukur banget karena dunia mempertemukan kita.",
+      "Kalau hari ini terasa berat, ingat ya kamu tidak harus melewati semuanya sendirian. Aku selalu ada disini sayang.",
+      "Senyum kamu adalah salah satu hal sederhana yang selalu ingin aku simpan dalam ingatan aku babyy.",
+      "Aku tidak butuh hari yang sempurna. Cukup ada kamu, lalu kita jalani semuanya bersama selamanya istriku.",
+      "Terima kasih sudah menjadi dirimu sendiri. Kamu lebih berarti daripada yang bisa aku sampaikan dengan kata-kata.",
+      "Untuk semua cerita yang belum kita jalani: aku tidak sabar mengisinya berdua sama kamu cintaku."
+    ];
+    let giftNoteIndex = -1;
+    function showGiftNote() {
+      let nextIndex = Math.floor(Math.random() * giftNotes.length);
+      if (giftNotes.length > 1 && nextIndex === giftNoteIndex) nextIndex = (nextIndex + 1) % giftNotes.length;
+      giftNoteIndex = nextIndex;
+      document.getElementById("giftText").textContent = giftNotes[nextIndex];
+      document.getElementById("giftTitle").textContent = "Satu hal yang ingin kukatakan";
+    }
+    function celebrateGift() {
+      const symbols = ["♡", "✦", "❀", "♥"];
+      for (let i = 0; i < 30; i++) {
+        const particle = document.createElement("span");
+        particle.textContent = symbols[i % symbols.length];
+        particle.style.cssText = "position:fixed;left:50%;top:48%;z-index:400;pointer-events:none;transition:transform 1.8s ease-out,opacity 1.8s;color:" +
+          ["#edc3ff", "#fff", "#b85eff"][i % 3] + ";font-size:" + (12 + Math.random() * 22) + "px";
+        document.body.appendChild(particle);
+        requestAnimationFrame(() => {
+          particle.style.transform = `translate(${(Math.random() - .5) * 460}px, ${-100 - Math.random() * 420}px) rotate(${Math.random() * 360}deg)`;
+          particle.style.opacity = "0";
+        });
+        setTimeout(() => particle.remove(), 1900);
+      }
+    }
+    giftButton.addEventListener("click", () => {
+      if (giftButton.classList.contains("open")) return;
+      giftButton.classList.add("open");
+      giftButton.setAttribute("aria-expanded", "true");
+      document.getElementById("newNoteButton").disabled = false;
+      showGiftNote();
+      celebrateGift();
+    });
+    document.getElementById("newNoteButton").addEventListener("click", showGiftNote);
+
+    const wishStorageKey = "arissa-monthsarry-wishes";
+    const wishForm = document.getElementById("wishForm");
+    const wishInput = document.getElementById("wishInput");
+    const wishList = document.getElementById("wishList");
+    const wishStatus = document.getElementById("wishStatus");
+    let wishes = [];
+    let wishStorageAvailable = true;
+
+    try {
+      const savedWishes = localStorage.getItem(wishStorageKey);
+      if (savedWishes !== null) {
+        const parsedWishes = JSON.parse(savedWishes);
+        if (!Array.isArray(parsedWishes) || parsedWishes.some(wish => typeof wish !== "string")) {
+          throw new Error("Saved wishes have an invalid format.");
+        }
+        wishes = parsedWishes.map(wish => wish.trim().slice(0, 120)).filter(Boolean);
+      }
+    } catch (error) {
+      wishStorageAvailable = false;
+      wishStatus.textContent = "Penyimpanan browser tidak tersedia. Harapan hanya tampil selama halaman ini terbuka.";
+    }
+
+    function persistWishes(nextWishes) {
+      if (!wishStorageAvailable) return false;
+      try {
+        localStorage.setItem(wishStorageKey, JSON.stringify(nextWishes));
+        return true;
+      } catch (error) {
+        wishStorageAvailable = false;
+        return false;
+      }
+    }
+
+    function renderWishes() {
+      wishList.replaceChildren();
+      if (wishes.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "wish-empty";
+        empty.textContent = "Belum ada harapan di sini. Tulis harapan kamu buat kita ya sayangg ♡";
+        wishList.appendChild(empty);
+        return;
+      }
+
+      wishes.forEach((wish, index) => {
+        const card = document.createElement("article");
+        card.className = "wish-card";
+        const header = document.createElement("div");
+        header.className = "wish-card-head";
+        const number = document.createElement("span");
+        number.className = "wish-card-number";
+        number.textContent = `Harapan ${String(index + 1).padStart(2, "0")}`;
+        const removeButton = document.createElement("button");
+        removeButton.className = "wish-delete";
+        removeButton.type = "button";
+        removeButton.textContent = "×";
+        removeButton.setAttribute("aria-label", `Hapus harapan ${index + 1}`);
+        removeButton.addEventListener("click", () => {
+          const nextWishes = wishes.filter((_, wishIndex) => wishIndex !== index);
+          const saved = persistWishes(nextWishes);
+          wishes = nextWishes;
+          renderWishes();
+          wishStatus.textContent = saved
+            ? "Harapan berhasil dihapus."
+            : "Harapan dihapus untuk sesi ini, tetapi perubahan tidak dapat disimpan di browser.";
+        });
+        const text = document.createElement("p");
+        text.textContent = wish;
+        header.append(number, removeButton);
+        card.append(header, text);
+        wishList.appendChild(card);
+      });
+
+      wishList.querySelectorAll(".wish-card").forEach(card => {
+        card.addEventListener("pointermove", event => {
+          if (window.matchMedia("(pointer: coarse)").matches) return;
+          const rect = card.getBoundingClientRect();
+          const x = (event.clientX - rect.left) / rect.width - .5;
+          const y = (event.clientY - rect.top) / rect.height - .5;
+          card.style.transform = `perspective(800px) rotateX(${y * -9}deg) rotateY(${x * 11}deg) translateY(-4px)`;
+        });
+        card.addEventListener("pointerleave", () => {
+          card.style.transform = "";
+        });
+      });
+    }
+
+    wishInput.addEventListener("input", () => {
+      document.getElementById("wishCount").textContent = `${wishInput.value.length} / 120 karakter`;
+    });
+    wishForm.addEventListener("submit", event => {
+      event.preventDefault();
+      const wish = wishInput.value.trim();
+      if (!wish) {
+        wishStatus.textContent = "Tulis harapan terlebih dahulu ya.";
+        wishInput.focus();
+        return;
+      }
+      const nextWishes = [...wishes, wish.slice(0, 120)];
+      const saved = persistWishes(nextWishes);
+      wishes = nextWishes;
+      renderWishes();
+      wishForm.reset();
+      document.getElementById("wishCount").textContent = "0 / 120 karakter";
+      wishStatus.textContent = saved
+        ? "Harapan tersimpan di perangkat ini. Semoga segera terwujud ♡"
+        : "Harapan ditambahkan untuk sesi ini, tetapi tidak dapat disimpan di browser.";
+    });
+    renderWishes();
+
+    const romanceStage = document.getElementById("romanceStage");
+    for (let i = 0; i < 16; i++) {
+      const petal = document.createElement("span");
+      petal.className = "rose-petal";
+      petal.style.setProperty("--petal-x", ((Math.random() - .5) * 280) + "px");
+      petal.style.setProperty("--petal-y", ((Math.random() - .5) * 250) + "px");
+      petal.style.setProperty("--petal-z", ((Math.random() - .5) * 120) + "px");
+      petal.style.setProperty("--petal-rotate", (Math.random() * 360) + "deg");
+      petal.style.setProperty("--petal-speed", (2.5 + Math.random() * 3) + "s");
+      petal.style.setProperty("--petal-delay", (-Math.random() * 4) + "s");
+      romanceStage.appendChild(petal);
+    }
+
+    romanceStage.addEventListener("pointermove", event => {
+      if (window.matchMedia("(pointer: coarse)").matches) return;
+      const rect = romanceStage.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - .5;
+      const y = (event.clientY - rect.top) / rect.height - .5;
+      romanceStage.style.setProperty("--tilt-x", `${x * 10}deg`);
+      romanceStage.style.setProperty("--tilt-y", `${y * -8}deg`);
+    });
+    romanceStage.addEventListener("pointerleave", () => {
+      romanceStage.style.setProperty("--tilt-x", "0deg");
+      romanceStage.style.setProperty("--tilt-y", "0deg");
+    });
+
+    const orbitSpeed = document.getElementById("orbitSpeed");
+    orbitSpeed.addEventListener("click", () => {
+      const faster = romanceStage.classList.toggle("fast-orbit");
+      orbitSpeed.setAttribute("aria-pressed", String(faster));
+      orbitSpeed.textContent = faster ? "✧ Kembali ke ritme lembut" : "✧ Percepat orbit";
+    });
+    document.getElementById("sendOrbitLove").addEventListener("click", () => {
+      document.getElementById("orbitStatus").textContent = "Satu pesan cinta sedang melayang khusus untuk Arissa ♡";
+      celebrateGift();
+    });
+
+    const sections = [...document.querySelectorAll("main section")];
+    const navLinks = [...document.querySelectorAll(".nav a")];
+    const navObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id));
+        }
+      });
+    }, { rootMargin: "-40% 0px -55%", threshold: 0 });
+    sections.forEach(section => navObserver.observe(section));
+
+    window.addEventListener("scroll", () => {
+      const height = document.documentElement.scrollHeight - innerHeight;
+      document.getElementById("progress").style.width = (scrollY / height * 100) + "%";
+    });
+
+    const orbStage = document.getElementById("orbStage");
+    const orb = document.getElementById("orb");
+    orbStage.addEventListener("pointermove", event => {
+      const rect = orbStage.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - .5;
+      const y = (event.clientY - rect.top) / rect.height - .5;
+      orbStage.style.setProperty("--pointer-x", (x + .5) * 100 + "%");
+      orbStage.style.setProperty("--pointer-y", (y + .5) * 100 + "%");
+      orb.style.transform = `translateY(-8px) rotateY(${x * 14}deg) rotateX(${y * -14}deg)`;
+    });
+    orbStage.addEventListener("pointerleave", () => {
+      orb.style.transform = "";
+      orbStage.style.setProperty("--pointer-x", "50%");
+      orbStage.style.setProperty("--pointer-y", "50%");
+    });
+
+    const memories = [...document.querySelectorAll(".memory")];
+    const lightbox = document.getElementById("lightbox");
+    const lightboxPhoto = document.getElementById("lightboxPhoto");
+    const lightboxCaption = document.getElementById("lightboxCaption");
+    let activeMemory = 0;
+    function showMemory(index) {
+      activeMemory = (index + memories.length) % memories.length;
+      const label = memories[activeMemory].querySelector(".memory-label").textContent;
+      lightboxPhoto.textContent = ["♡", "✦", "☾", "❀", "∞"][activeMemory];
+      lightboxCaption.textContent = `${label} · ${activeMemory + 1} / ${memories.length}`;
+    }
+    function openLightbox(index) {
+      showMemory(index);
+      lightbox.classList.add("open");
+      lightbox.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      document.getElementById("lightboxClose").focus();
+    }
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lightbox.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+    memories.forEach((memory, index) => memory.addEventListener("click", () => openLightbox(index)));
+
+    const carouselStage = document.getElementById("carouselStage");
+    const carouselRing = document.getElementById("carouselRing");
+    const carouselCards = [...carouselRing.querySelectorAll(".carousel-card")];
+    const carouselCount = document.getElementById("carouselCount");
+    const carouselSpinButton = document.getElementById("carouselSpin");
+    const carouselStep = 360 / carouselCards.length;
+    let carouselRotation = 0;
+    let carouselDragStart = null;
+    let carouselStartRotation = 0;
+    let carouselWasDragged = false;
+    let suppressCarouselClick = false;
+
+    function updateCarousel(angle) {
+      carouselRotation = angle;
+      carouselRing.style.setProperty("--carousel-rotation", `${angle}deg`);
+      const selected = ((-Math.round(angle / carouselStep) % carouselCards.length) + carouselCards.length) % carouselCards.length;
+      const label = carouselCards[selected].querySelector(".carousel-title").textContent;
+      carouselCount.textContent = `Kenangan ${selected + 1} / ${carouselCards.length} · ${label}`;
+    }
+
+    function stopCarouselSpin() {
+      carouselRing.classList.remove("auto-spin");
+      carouselSpinButton.setAttribute("aria-pressed", "false");
+      carouselSpinButton.textContent = "✧ Putar otomatis";
+      updateCarousel(0);
+    }
+
+    carouselCards.forEach((card, index) => {
+      card.style.setProperty("--card-angle", `${index * carouselStep}deg`);
+      card.addEventListener("click", event => {
+        if (suppressCarouselClick) {
+          event.preventDefault();
+          suppressCarouselClick = false;
+          return;
+        }
+        stopCarouselSpin();
+        openLightbox(index);
+      });
+    });
+
+    function stepCarousel(direction) {
+      stopCarouselSpin();
+      const selected = ((-Math.round(carouselRotation / carouselStep) % carouselCards.length) + carouselCards.length) % carouselCards.length;
+      updateCarousel(-(selected + direction) * carouselStep);
+    }
+    document.getElementById("carouselPrev").addEventListener("click", () => stepCarousel(-1));
+    document.getElementById("carouselNext").addEventListener("click", () => stepCarousel(1));
+    carouselSpinButton.addEventListener("click", () => {
+      const spinning = carouselRing.classList.toggle("auto-spin");
+      carouselSpinButton.setAttribute("aria-pressed", String(spinning));
+      carouselSpinButton.textContent = spinning ? "Ⅱ Jeda putaran" : "✧ Putar otomatis";
+      if (!spinning) updateCarousel(0);
+    });
+    carouselStage.addEventListener("pointerdown", event => {
+      if (event.target.closest(".carousel-arrow")) return;
+      carouselDragStart = event.clientX;
+      carouselStartRotation = carouselRotation;
+      carouselWasDragged = false;
+      carouselRing.classList.remove("auto-spin");
+      carouselSpinButton.setAttribute("aria-pressed", "false");
+      carouselSpinButton.textContent = "✧ Putar otomatis";
+    });
+    window.addEventListener("pointermove", event => {
+      if (carouselDragStart === null) return;
+      const distance = event.clientX - carouselDragStart;
+      if (Math.abs(distance) > 6) {
+        carouselWasDragged = true;
+        carouselRing.classList.add("dragging");
+        updateCarousel(carouselStartRotation + distance * .65);
+      }
+    });
+    function finishCarouselDrag() {
+      if (carouselDragStart === null) return;
+      carouselRing.classList.remove("dragging");
+      if (carouselWasDragged) {
+        updateCarousel(Math.round(carouselRotation / carouselStep) * carouselStep);
+        suppressCarouselClick = true;
+        setTimeout(() => { suppressCarouselClick = false; }, 0);
+      }
+      carouselDragStart = null;
+    }
+    window.addEventListener("pointerup", finishCarouselDrag);
+    window.addEventListener("pointercancel", finishCarouselDrag);
+    carouselStage.addEventListener("keydown", event => {
+      if (event.key === "ArrowLeft") stepCarousel(-1);
+      if (event.key === "ArrowRight") stepCarousel(1);
+    });
+
+    document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+    document.getElementById("lightboxPrev").addEventListener("click", () => showMemory(activeMemory - 1));
+    document.getElementById("lightboxNext").addEventListener("click", () => showMemory(activeMemory + 1));
+    let swipeStartX = null;
+    lightboxPhoto.addEventListener("pointerdown", event => {
+      swipeStartX = event.clientX;
+    });
+    lightboxPhoto.addEventListener("pointerup", event => {
+      if (swipeStartX === null) return;
+      const distance = event.clientX - swipeStartX;
+      if (Math.abs(distance) > 45) showMemory(activeMemory + (distance < 0 ? 1 : -1));
+      swipeStartX = null;
+    });
+    lightbox.addEventListener("click", event => {
+      if (event.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", event => {
+      if (!lightbox.classList.contains("open")) return;
+      if (event.key === "Escape") closeLightbox();
+      if (event.key === "ArrowLeft") showMemory(activeMemory - 1);
+      if (event.key === "ArrowRight") showMemory(activeMemory + 1);
+    });
+
+    const motionButton = document.getElementById("motionButton");
+    motionButton.addEventListener("click", () => {
+      const paused = document.body.classList.toggle("motion-paused");
+      motionButton.setAttribute("aria-pressed", String(paused));
+      motionButton.textContent = paused ? "▶ Lanjut animasi" : "❚❚ Jeda animasi";
+    });
+
+    const anniversaryTarget = new Date("2026-12-28T00:00:00+08:00").getTime();
+    function updateCountdown() {
+      const now = new Date();
+      const remaining = anniversaryTarget - now.getTime();
+      const diff = Math.max(0, remaining);
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor(diff / 3600000) % 24;
+      const minutes = Math.floor(diff / 60000) % 60;
+      const seconds = Math.floor(diff / 1000) % 60;
+      document.getElementById("days").textContent = String(days).padStart(2, "0");
+      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+      document.getElementById("lockDays").textContent = String(days).padStart(2, "0");
+      document.getElementById("lockHours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("lockMinutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("lockSeconds").textContent = String(seconds).padStart(2, "0");
+
+      const unlocked = remaining <= 0 || location.hash.toLowerCase() === "#bukaduluan";
+      const openButton = document.getElementById("openStory");
+      openButton.disabled = !unlocked;
+      document.getElementById("introHeading").textContent = unlocked
+        ? "Saatnya membuka\ncerita kita."
+        : "Cerita kita\nmenunggu waktunya.";
+      document.getElementById("introMessage").textContent = unlocked
+        ? "Hari anniversary kita sudah tiba. Ketuk untuk membuka cerita dan kejutan yang disiapkan."
+        : "Sebuah kejutan manis sudah menunggu. Cerita kita segera dimulai.";
+      document.getElementById("lockCountdown").hidden = unlocked;
+      openButton.textContent = unlocked ? "Buka Cerita Kita ✦" : "Cerita kita segera ♡";
+      document.querySelectorAll("[data-anniversary-locked]").forEach(element => {
+        element.inert = !unlocked;
+        if (unlocked) element.removeAttribute("aria-hidden");
+        else element.setAttribute("aria-hidden", "true");
+      });
+
+      document.querySelector(".countdown-caption").textContent = unlocked
+        ? "Selamat bulan ke-7 kita istriku ♡"
+        : "Hitung mundur menuju 28 Desember 2026";
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+    window.addEventListener("hashchange", updateCountdown);
+
+    const finalFireworks = document.getElementById("finalFireworks");
+    function launchFireworkBurst() {
+      const burst = document.createElement("span");
+      burst.className = "firework-burst";
+      burst.style.left = (18 + Math.random() * 64) + "%";
+      burst.style.top = (18 + Math.random() * 58) + "%";
+      finalFireworks.appendChild(burst);
+      const colors = ["#e0a9ff", "#ffffff", "#b85eff", "#ffb7dc"];
+      for (let i = 0; i < 32; i++) {
+        const angle = (Math.PI * 2 * i) / 32 + Math.random() * 0.12;
+        const distance = 38 + Math.random() * 90;
+        const spark = document.createElement("span");
+        spark.className = i % 7 === 0 ? "firework-spark heart" : "firework-spark";
+        spark.textContent = i % 7 === 0 ? "♡" : "";
+        spark.style.setProperty("--spark-color", colors[i % colors.length]);
+        spark.style.setProperty("--spark-x", (Math.cos(angle) * distance).toFixed(1) + "px");
+        spark.style.setProperty("--spark-y", (Math.sin(angle) * distance * 0.72).toFixed(1) + "px");
+        spark.style.setProperty("--spark-z", ((Math.random() - 0.5) * 180).toFixed(1) + "px");
+        spark.style.setProperty("--spark-scale", (0.7 + Math.random() * 0.9).toFixed(2));
+        spark.style.animationDelay = (Math.random() * 0.12) + "s";
+        burst.appendChild(spark);
+      }
+      setTimeout(() => burst.remove(), 2200);
+    }
+    function launchFinalFireworks() {
+      for (let i = 0; i < 4; i++) {
+        setTimeout(launchFireworkBurst, i * 220);
+      }
+    }
+    let finalFireworksPlayed = false;
+    const footerObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !finalFireworksPlayed) {
+          finalFireworksPlayed = true;
+          launchFinalFireworks();
+        }
+      });
+    }, { threshold: 0.35 });
+    footerObserver.observe(document.querySelector(".footer"));
+    document.getElementById("fireworkRepeat").addEventListener("click", launchFinalFireworks);
+
+    const wishButton = document.getElementById("wishButton");
+    wishButton.addEventListener("click", () => {
+      for (let i = 0; i < 28; i++) {
+        const heart = document.createElement("span");
+        heart.textContent = i % 3 ? "♡" : "✦";
+        heart.style.position = "fixed";
+        heart.style.left = (35 + Math.random() * 30) + "%";
+        heart.style.top = "75%";
+        heart.style.zIndex = "200";
+        heart.style.fontSize = (14 + Math.random() * 24) + "px";
+        heart.style.color = ["#dda8ff", "#fff", "#b85eff"][i % 3];
+        heart.style.pointerEvents = "none";
+        heart.style.transition = "transform 1.8s ease-out, opacity 1.8s";
+        document.body.appendChild(heart);
+        requestAnimationFrame(() => {
+          heart.style.transform = `translate(${(Math.random() - .5) * 280}px, ${-180 - Math.random() * 400}px) rotate(${Math.random() * 180}deg)`;
+          heart.style.opacity = "0";
+        });
+        setTimeout(() => heart.remove(), 1900);
+      }
+    });
+
+    const musicButton = document.getElementById("musicButton");
+    const musicVideo = document.getElementById("musicVideo");
+    const musicVolume = document.getElementById("musicVolume");
+    const musicStatus = document.getElementById("musicStatus");
+    musicVideo.volume = Number(musicVolume.value);
+
+    function updateMusicControls() {
+      const playing = !musicVideo.paused;
+      musicButton.classList.toggle("playing", playing);
+      musicButton.textContent = playing ? "❚❚" : "♫";
+      musicButton.title = playing ? "Jeda lagu" : "Putar lagu";
+      musicButton.setAttribute("aria-label", playing ? "Jeda lagu" : "Putar lagu");
+    }
+
+    async function playMusic() {
+      try {
+        await musicVideo.play();
+        musicStatus.textContent = "Lagu sedang diputar ♡";
+        updateMusicControls();
+      } catch (error) {
+        musicStatus.textContent = "Lagu belum dapat diputar. Coba tekan tombol musik.";
+        updateMusicControls();
+      }
+    }
+
+    musicButton.addEventListener("click", () => {
+      if (musicVideo.paused) {
+        playMusic();
+      } else {
+        musicVideo.pause();
+        musicStatus.textContent = "Lagu dijeda.";
+      }
+    });
+    musicVideo.addEventListener("play", updateMusicControls);
+    musicVideo.addEventListener("pause", updateMusicControls);
+    musicVolume.addEventListener("input", () => {
+      musicVideo.volume = Number(musicVolume.value);
+    });
+  </script>
+</body>
+</html>
