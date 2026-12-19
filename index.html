@@ -1382,16 +1382,16 @@
   <script>
     let siteUnlocked = false;
 
-    function revealStory(playAudio) {
+    function revealStory() {
       document.getElementById("introScreen").classList.add("opened");
       document.body.classList.add("story-opened");
       document.body.style.overflow = "";
-      if (playAudio) playMusic();
+      playMusic();
     }
 
     document.getElementById("openStory").addEventListener("click", () => {
       if (!siteUnlocked) return;
-      revealStory(true);
+      revealStory();
     });
     document.body.style.overflow = "hidden";
     document.addEventListener("visibilitychange", () => {
@@ -1903,34 +1903,35 @@
       document.getElementById("lockMinutes").textContent = String(minutes).padStart(2, "0");
       document.getElementById("lockSeconds").textContent = String(seconds).padStart(2, "0");
 
-      siteUnlocked = siteUnlocked || remaining <= 0 || location.hash.toLowerCase() === "#bukaduluan";
+      const dateReached = remaining <= 0;
+      siteUnlocked = siteUnlocked || dateReached || location.hash.toLowerCase() === "#bukaduluan";
       const unlocked = siteUnlocked;
       const openButton = document.getElementById("openStory");
       openButton.disabled = !unlocked;
       document.getElementById("introHeading").textContent = unlocked
-        ? "Saatnya membuka\ncerita kita."
+        ? (dateReached ? "Saatnya membuka\ncerita kita." : "Cerita kita siap dibuka.")
         : "Cerita kita\nmenunggu waktunya.";
       document.getElementById("introMessage").textContent = unlocked
-        ? "Hari anniversary kita sudah tiba. Ketuk untuk membuka cerita dan kejutan yang disiapkan."
+        ? (dateReached
+          ? "Hari anniversary kita sudah tiba. Ketuk sekali untuk membuka cerita sekaligus memutar lagu."
+          : "Kunci terbuka lebih awal. Ketuk sekali untuk membuka cerita sekaligus memutar lagu.")
         : "Sebuah kejutan manis sudah menunggu. Cerita kita segera dimulai.";
-      document.getElementById("lockCountdown").hidden = unlocked;
-      openButton.textContent = unlocked ? "Buka Cerita Kita ✦" : "Cerita kita segera ♡";
+      document.getElementById("lockCountdown").hidden = dateReached;
+      openButton.textContent = unlocked ? "Buka Cerita & Putar Lagu ✦" : "Cerita kita segera ♡";
       document.querySelectorAll("[data-anniversary-locked]").forEach(element => {
         element.inert = !unlocked;
         if (unlocked) element.removeAttribute("aria-hidden");
         else element.setAttribute("aria-hidden", "true");
       });
 
-      document.querySelector(".countdown-caption").textContent = unlocked
+      document.querySelector(".countdown-caption").textContent = dateReached
         ? "Selamat bulan ke-7 kita istriku ♡"
         : "Hitung mundur menuju 28 Desember 2026";
     }
     updateCountdown();
-    if (location.hash.toLowerCase() === "#bukaduluan") revealStory(false);
     setInterval(updateCountdown, 1000);
     window.addEventListener("hashchange", () => {
       updateCountdown();
-      if (location.hash.toLowerCase() === "#bukaduluan") revealStory(false);
     });
 
     const finalFireworks = document.getElementById("finalFireworks");
