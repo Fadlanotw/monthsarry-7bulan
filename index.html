@@ -507,7 +507,7 @@
       background: radial-gradient(circle at 50% 40%, #542278, #170725 68%, #09040f);
       transition: opacity .8s, visibility .8s;
     }
-    .intro-screen.opened { opacity: 0; visibility: hidden; }
+    .intro-screen.opened { opacity: 0; visibility: hidden; pointer-events: none; }
     .intro-box { width:min(560px,100%); text-align: center; padding: 24px; }
     .intro-heart {
       width: 160px; height: 160px; margin: 0 auto 24px;
@@ -1380,12 +1380,18 @@
   </div>
 
   <script>
-    document.getElementById("openStory").addEventListener("click", () => {
-      if (Date.now() < anniversaryTarget && location.hash.toLowerCase() !== "#bukaduluan") return;
+    let siteUnlocked = false;
+
+    function revealStory(playAudio) {
       document.getElementById("introScreen").classList.add("opened");
       document.body.classList.add("story-opened");
       document.body.style.overflow = "";
-      playMusic();
+      if (playAudio) playMusic();
+    }
+
+    document.getElementById("openStory").addEventListener("click", () => {
+      if (!siteUnlocked) return;
+      revealStory(true);
     });
     document.body.style.overflow = "hidden";
     document.addEventListener("visibilitychange", () => {
@@ -1897,7 +1903,8 @@
       document.getElementById("lockMinutes").textContent = String(minutes).padStart(2, "0");
       document.getElementById("lockSeconds").textContent = String(seconds).padStart(2, "0");
 
-      const unlocked = remaining <= 0 || location.hash.toLowerCase() === "#bukaduluan";
+      siteUnlocked = siteUnlocked || remaining <= 0 || location.hash.toLowerCase() === "#bukaduluan";
+      const unlocked = siteUnlocked;
       const openButton = document.getElementById("openStory");
       openButton.disabled = !unlocked;
       document.getElementById("introHeading").textContent = unlocked
@@ -1919,8 +1926,12 @@
         : "Hitung mundur menuju 28 Desember 2026";
     }
     updateCountdown();
+    if (location.hash.toLowerCase() === "#bukaduluan") revealStory(false);
     setInterval(updateCountdown, 1000);
-    window.addEventListener("hashchange", updateCountdown);
+    window.addEventListener("hashchange", () => {
+      updateCountdown();
+      if (location.hash.toLowerCase() === "#bukaduluan") revealStory(false);
+    });
 
     const finalFireworks = document.getElementById("finalFireworks");
     function launchFireworkBurst() {
