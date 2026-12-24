@@ -272,7 +272,7 @@
       gap: 20px; margin-bottom: 34px;
     }
     .gallery-grid {
-      display: grid; grid-template-columns: repeat(5, 1fr);
+      display: grid; grid-template-columns: repeat(3, 1fr);
       grid-auto-rows: 260px; gap: 14px;
     }
     .memory {
@@ -1153,7 +1153,7 @@
             <div class="eyebrow">Galeri kenangan</div>
             <h2 style="margin-top:12px">Foto KIta.</h2>
           </div>
-          <p class="subtext" style="max-width:360px">Tempat untuk lima momen terbaik foto-foto kita berdua yang menyimpan kebahagiaan.</p>
+          <p class="subtext" style="max-width:360px">Tempat untuk enam momen terbaik foto-foto kita berdua yang menyimpan kebahagiaan.</p>
         </div>
         <div class="gallery-grid reveal">
           <button class="memory" type="button" style="--face-position: 40%" aria-label="Buka kenangan: Foto Pertama"><img class="memory-photo" src="foto-kita-1.jpeg" alt="Foto pertama kita"><span class="memory-label">Foto Pertama</span></button>
@@ -1161,6 +1161,7 @@
           <button class="memory" type="button" style="--face-position: 42%" aria-label="Buka kenangan: Foto Ketiga"><img class="memory-photo" src="foto-kita-3.jpeg" alt="Foto ketiga kita"><span class="memory-label">Foto Ketiga</span></button>
           <button class="memory" type="button" style="--face-position: 43%" aria-label="Buka kenangan: Foto Keempat"><img class="memory-photo" src="foto-kita-4.jpeg" alt="Foto keempat kita"><span class="memory-label">Foto Keempat</span></button>
           <button class="memory" type="button" style="--face-position: 43%" aria-label="Buka kenangan: Foto Kelima"><img class="memory-photo" src="foto-kita-5.jpeg" alt="Foto kelima kita"><span class="memory-label">Foto Kelima</span></button>
+          <button class="memory" type="button" style="--face-position: 46%" aria-label="Buka kenangan: Foto Keenam"><img class="memory-photo" src="foto-kita-6.jpeg" alt="Foto keenam kita"><span class="memory-label">Foto Keenam</span></button>
         </div>
       </div>
     </section>
@@ -1774,6 +1775,11 @@
     });
 
     const memories = [...document.querySelectorAll(".memory")];
+    for (let index = memories.length - 1; index > 0; index--) {
+      const randomIndex = Math.floor(Math.random() * (index + 1));
+      [memories[index], memories[randomIndex]] = [memories[randomIndex], memories[index]];
+    }
+    memories.forEach(memory => memory.parentElement.append(memory));
     const lightbox = document.getElementById("lightbox");
     const lightboxPhoto = document.getElementById("lightboxPhoto");
     const lightboxCaption = document.getElementById("lightboxCaption");
