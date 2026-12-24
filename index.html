@@ -352,7 +352,16 @@
       z-index: 1;
     }
     .carousel-card:has(.carousel-photo)::before { display: none; }
-    .carousel-photo { position: absolute; inset: 0; border-radius: 22px; }
+    .carousel-photo {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 22px;
+      object-fit: cover;
+      object-position: center var(--photo-position, 50%);
+    }
     .carousel-card::after {
       content: "";
       position: absolute;
@@ -409,6 +418,8 @@
       display: block;
       width: 100%;
       height: 100%;
+      min-width: 0;
+      min-height: 0;
       object-fit: contain;
       object-position: center;
     }
@@ -1177,19 +1188,24 @@
         </div>
         <div class="carousel-stage reveal" id="carouselStage" aria-label="Carousel kenangan 3D">
           <div class="carousel-ring" id="carouselRing">
-            <button class="carousel-card" type="button" data-index="0" aria-label="Buka kenangan Foto Arissa">
-              <span class="carousel-number">MEMORY 01</span><strong class="carousel-title">Foto Arissa</strong>
+            <button class="carousel-card" type="button" data-index="0" aria-label="Buka kenangan Foto Fadlan">
+              <img class="carousel-photo" src="orbit-fadlan-1.jpeg" alt="" aria-hidden="true" style="--photo-position: 45%">
+              <span class="carousel-number">MEMORY 01</span><strong class="carousel-title">Foto Fadlan</strong>
             </button>
             <button class="carousel-card" type="button" data-index="1" aria-label="Buka kenangan Foto Fadlan">
+              <img class="carousel-photo" src="orbit-fadlan-2.jpeg" alt="" aria-hidden="true" style="--photo-position: 45%">
               <span class="carousel-number">MEMORY 02</span><strong class="carousel-title">Foto Fadlan</strong>
             </button>
             <button class="carousel-card" type="button" data-index="2" aria-label="Buka kenangan Foto Arissa">
+              <img class="carousel-photo" src="orbit-arissa-1.jpeg" alt="" aria-hidden="true" style="--photo-position: 22%">
               <span class="carousel-number">MEMORY 03</span><strong class="carousel-title">Foto Arissa</strong>
             </button>
-            <button class="carousel-card" type="button" data-index="3" aria-label="Buka kenangan Foto Fadlan">
-              <span class="carousel-number">MEMORY 04</span><strong class="carousel-title">Foto Fadlan</strong>
+            <button class="carousel-card" type="button" data-index="3" aria-label="Buka kenangan Foto Arissa">
+              <img class="carousel-photo" src="orbit-arissa-2.jpeg" alt="" aria-hidden="true" style="--photo-position: 5%">
+              <span class="carousel-number">MEMORY 04</span><strong class="carousel-title">Foto Arissa</strong>
             </button>
             <button class="carousel-card" type="button" data-index="4" aria-label="Buka kenangan Foto Arissa">
+              <img class="carousel-photo" src="orbit-arissa-3.jpeg" alt="" aria-hidden="true" style="--photo-position: 18%">
               <span class="carousel-number">MEMORY 05</span><strong class="carousel-title">Foto Arissa</strong>
             </button>
           </div>
@@ -1784,15 +1800,21 @@
     const lightboxPhoto = document.getElementById("lightboxPhoto");
     const lightboxCaption = document.getElementById("lightboxCaption");
     let activeMemory = 0;
-    function showMemory(index) {
-      activeMemory = (index + memories.length) % memories.length;
-      const label = memories[activeMemory].querySelector(".memory-label").textContent;
-      const photo = memories[activeMemory].querySelector(".memory-photo");
+    let activeLightboxItems = memories;
+    let activePhotoSelector = ".memory-photo";
+    let activeLabelSelector = ".memory-label";
+    function showMemory(index, items = memories, photoSelector = ".memory-photo", labelSelector = ".memory-label") {
+      activeLightboxItems = items;
+      activePhotoSelector = photoSelector;
+      activeLabelSelector = labelSelector;
+      activeMemory = (index + items.length) % items.length;
+      const label = items[activeMemory].querySelector(labelSelector).textContent;
+      const photo = items[activeMemory].querySelector(photoSelector);
       lightboxPhoto.innerHTML = `<img class="lightbox-photo-image" src="${photo.src}" alt="${photo.alt}">`;
-      lightboxCaption.textContent = `${label} · ${activeMemory + 1} / ${memories.length}`;
+      lightboxCaption.textContent = `${label} · ${activeMemory + 1} / ${items.length}`;
     }
-    function openLightbox(index) {
-      showMemory(index);
+    function openLightbox(index, items = memories, photoSelector = ".memory-photo", labelSelector = ".memory-label") {
+      showMemory(index, items, photoSelector, labelSelector);
       lightbox.classList.add("open");
       lightbox.setAttribute("aria-hidden", "false");
       document.body.style.overflow = "hidden";
@@ -1841,7 +1863,7 @@
           return;
         }
         stopCarouselSpin();
-        openLightbox(index);
+        openLightbox(index, carouselCards, ".carousel-photo", ".carousel-title");
       });
     });
 
@@ -1894,8 +1916,8 @@
     });
 
     document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
-    document.getElementById("lightboxPrev").addEventListener("click", () => showMemory(activeMemory - 1));
-    document.getElementById("lightboxNext").addEventListener("click", () => showMemory(activeMemory + 1));
+    document.getElementById("lightboxPrev").addEventListener("click", () => showMemory(activeMemory - 1, activeLightboxItems, activePhotoSelector, activeLabelSelector));
+    document.getElementById("lightboxNext").addEventListener("click", () => showMemory(activeMemory + 1, activeLightboxItems, activePhotoSelector, activeLabelSelector));
     let swipeStartX = null;
     lightboxPhoto.addEventListener("pointerdown", event => {
       swipeStartX = event.clientX;
