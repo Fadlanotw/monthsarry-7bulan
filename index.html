@@ -290,6 +290,16 @@
     .memory:nth-child(5) { grid-column: span 3; }
     .memory:hover { transform: translateY(-8px) scale(1.012); z-index: 2; box-shadow: 0 28px 55px rgba(0,0,0,.28); }
     .memory .placeholder::before { width: 42%; }
+    .memory-backdrop {
+      position: absolute;
+      inset: -18px;
+      z-index: 0;
+      width: calc(100% + 36px);
+      height: calc(100% + 36px);
+      object-fit: cover;
+      filter: blur(18px) brightness(.62);
+      transform: scale(1.04);
+    }
     .memory-photo {
       position: absolute;
       inset: 0;
@@ -299,7 +309,6 @@
       height: 100%;
       object-fit: contain;
       object-position: center;
-      background: #20102d;
     }
     .memory::after {
       content: "";
@@ -417,7 +426,6 @@
       height: 100%;
       object-fit: contain;
       object-position: center;
-      background: #20102d;
     }
     .lightbox-caption { padding: 14px 8px 0; color: #ead7f7; text-align: center; }
     .lightbox-close, .lightbox-arrow {
@@ -1165,11 +1173,11 @@
           <p class="subtext" style="max-width:360px">Tempat untuk lima momen terbaik foto-foto kita berdua yang menyimpan kebahagiaan.</p>
         </div>
         <div class="gallery-grid reveal">
-          <button class="memory" type="button" aria-label="Buka kenangan: Foto Pertama"><img class="memory-photo" src="foto-kita-1.jpeg" alt="Foto pertama kita"><span class="memory-label">Foto Pertama</span></button>
-          <button class="memory" type="button" aria-label="Buka kenangan: Foto Kedua"><img class="memory-photo" src="foto-kita-2.jpeg" alt="Foto kedua kita"><span class="memory-label">Foto Kedua</span></button>
-          <button class="memory" type="button" aria-label="Buka kenangan: Foto Ketiga"><img class="memory-photo" src="foto-kita-3.jpeg" alt="Foto ketiga kita"><span class="memory-label">Foto Ketiga</span></button>
-          <button class="memory" type="button" aria-label="Buka kenangan: Foto Keempat"><img class="memory-photo" src="foto-kita-4.jpeg" alt="Foto keempat kita"><span class="memory-label">Foto Keempat</span></button>
-          <button class="memory" type="button" aria-label="Buka kenangan: Foto Kelima"><img class="memory-photo" src="foto-kita-5.jpeg" alt="Foto kelima kita"><span class="memory-label">Foto Kelima</span></button>
+          <button class="memory" type="button" aria-label="Buka kenangan: Foto Pertama"><img class="memory-backdrop" src="foto-kita-1.jpeg" alt="" aria-hidden="true"><img class="memory-photo" src="foto-kita-1.jpeg" alt="Foto pertama kita"><span class="memory-label">Foto Pertama</span></button>
+          <button class="memory" type="button" aria-label="Buka kenangan: Foto Kedua"><img class="memory-backdrop" src="foto-kita-2.jpeg" alt="" aria-hidden="true"><img class="memory-photo" src="foto-kita-2.jpeg" alt="Foto kedua kita"><span class="memory-label">Foto Kedua</span></button>
+          <button class="memory" type="button" aria-label="Buka kenangan: Foto Ketiga"><img class="memory-backdrop" src="foto-kita-3.jpeg" alt="" aria-hidden="true"><img class="memory-photo" src="foto-kita-3.jpeg" alt="Foto ketiga kita"><span class="memory-label">Foto Ketiga</span></button>
+          <button class="memory" type="button" aria-label="Buka kenangan: Foto Keempat"><img class="memory-backdrop" src="foto-kita-4.jpeg" alt="" aria-hidden="true"><img class="memory-photo" src="foto-kita-4.jpeg" alt="Foto keempat kita"><span class="memory-label">Foto Keempat</span></button>
+          <button class="memory" type="button" aria-label="Buka kenangan: Foto Kelima"><img class="memory-backdrop" src="foto-kita-5.jpeg" alt="" aria-hidden="true"><img class="memory-photo" src="foto-kita-5.jpeg" alt="Foto kelima kita"><span class="memory-label">Foto Kelima</span></button>
         </div>
       </div>
     </section>
