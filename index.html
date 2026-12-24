@@ -290,6 +290,25 @@
     .memory:nth-child(5) { grid-column: span 3; }
     .memory:hover { transform: translateY(-8px) scale(1.012); z-index: 2; box-shadow: 0 28px 55px rgba(0,0,0,.28); }
     .memory .placeholder::before { width: 42%; }
+    .memory-photo {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      background: #20102d;
+    }
+    .memory::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(180deg, transparent 55%, rgba(16, 5, 31, .72));
+      pointer-events: none;
+    }
     .memory-label {
       position: absolute; z-index: 3; left: 16px; bottom: 14px;
       padding: 7px 10px; border-radius: 999px;
@@ -336,6 +355,18 @@
       content:"♡"; position:absolute; inset:0; display:grid; place-items:center;
       color:rgba(255,255,255,.48); font:80px "Cormorant Garamond",serif;
       transform:translateZ(26px); text-shadow:0 12px 25px rgba(36,8,50,.35);
+      z-index: 1;
+    }
+    .carousel-card:has(.carousel-photo)::before { display: none; }
+    .carousel-photo { position: absolute; inset: 0; border-radius: 22px; }
+    .carousel-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      background: linear-gradient(180deg, transparent 45%, rgba(20, 5, 32, .78));
+      z-index: 2;
+      pointer-events: none;
     }
     .carousel-number, .carousel-title { position:relative; z-index:1; transform:translateZ(38px); text-shadow:0 2px 10px rgba(22,5,32,.5); }
     .carousel-number { font:600 12px "DM Sans",sans-serif; letter-spacing:.16em; color:#f0d7ff; }
@@ -378,6 +409,15 @@
       display: grid; place-items: center;
       font: 600 clamp(32px, 7vw, 58px) "Cormorant Garamond", serif;
       color: rgba(255,255,255,.85); text-shadow: 0 4px 24px rgba(0,0,0,.3);
+      overflow: hidden;
+    }
+    .lightbox-photo-image {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      background: #20102d;
     }
     .lightbox-caption { padding: 14px 8px 0; color: #ead7f7; text-align: center; }
     .lightbox-close, .lightbox-arrow {
@@ -1125,11 +1165,11 @@
           <p class="subtext" style="max-width:360px">Tempat untuk lima momen terbaik foto-foto kita berdua yang menyimpan kebahagiaan.</p>
         </div>
         <div class="gallery-grid reveal">
-          <button class="memory" type="button" aria-label="Buka kenangan: Foto Pertama"><div class="placeholder"></div><span class="memory-label">Foto Pertama</span></button>
-          <button class="memory" type="button" aria-label="Buka kenangan: Foto Kedua"><div class="placeholder"></div><span class="memory-label">Foto Kedua</span></button>
-          <button class="memory" type="button" aria-label="Buka kenangan: Foto Ketiga"><div class="placeholder"></div><span class="memory-label">Foto Ketiga</span></button>
-          <button class="memory" type="button" aria-label="Buka kenangan: Foto Keempat"><div class="placeholder"></div><span class="memory-label">Foto Keempat</span></button>
-          <button class="memory" type="button" aria-label="Buka kenangan: Foto Kelima"><div class="placeholder"></div><span class="memory-label">Foto Kelima</span></button>
+          <button class="memory" type="button" aria-label="Buka kenangan: Foto Pertama"><img class="memory-photo" src="foto-kita-1.jpeg" alt="Foto pertama kita"><span class="memory-label">Foto Pertama</span></button>
+          <button class="memory" type="button" aria-label="Buka kenangan: Foto Kedua"><img class="memory-photo" src="foto-kita-2.jpeg" alt="Foto kedua kita"><span class="memory-label">Foto Kedua</span></button>
+          <button class="memory" type="button" aria-label="Buka kenangan: Foto Ketiga"><img class="memory-photo" src="foto-kita-3.jpeg" alt="Foto ketiga kita"><span class="memory-label">Foto Ketiga</span></button>
+          <button class="memory" type="button" aria-label="Buka kenangan: Foto Keempat"><img class="memory-photo" src="foto-kita-4.jpeg" alt="Foto keempat kita"><span class="memory-label">Foto Keempat</span></button>
+          <button class="memory" type="button" aria-label="Buka kenangan: Foto Kelima"><img class="memory-photo" src="foto-kita-5.jpeg" alt="Foto kelima kita"><span class="memory-label">Foto Kelima</span></button>
         </div>
       </div>
     </section>
@@ -1750,7 +1790,8 @@
     function showMemory(index) {
       activeMemory = (index + memories.length) % memories.length;
       const label = memories[activeMemory].querySelector(".memory-label").textContent;
-      lightboxPhoto.textContent = ["♡", "✦", "☾", "❀", "∞"][activeMemory];
+      const photo = memories[activeMemory].querySelector(".memory-photo");
+      lightboxPhoto.innerHTML = `<img class="lightbox-photo-image" src="${photo.src}" alt="${photo.alt}">`;
       lightboxCaption.textContent = `${label} · ${activeMemory + 1} / ${memories.length}`;
     }
     function openLightbox(index) {
